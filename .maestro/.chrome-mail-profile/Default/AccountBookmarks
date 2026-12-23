@@ -1,0 +1,158 @@
+{
+   "checksum": "d6bb9c061bf23ca79beb92b5e222e707",
+   "roots": {
+      "bookmark_bar": {
+         "children": [  ],
+         "date_added": "13440235800912495",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "5",
+         "name": "书签栏",
+         "type": "folder"
+      },
+      "other": {
+         "children": [ {
+            "date_added": "13433937047683616",
+            "date_last_used": "0",
+            "guid": "5a5c3ee6-0bef-4729-9712-c76b977311ce",
+            "id": "8",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "华测教育是一家知名IT互联网培训在线教育平台 我们专注于软件",
+            "type": "url",
+            "url": "https://www.hctestedu.com/"
+         }, {
+            "date_added": "13434102165238511",
+            "date_last_used": "0",
+            "guid": "bf2f255b-0a3a-4b61-bd00-834facecce3c",
+            "id": "9",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "Python VScode 配置 | 菜鸟教程",
+            "type": "url",
+            "url": "https://www.runoob.com/python3/python-vscode-setup.html"
+         }, {
+            "date_added": "13434102440613502",
+            "date_last_used": "13440596372871015",
+            "guid": "6250489b-433f-4c37-a233-d0f966a4b2a4",
+            "id": "10",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "⁡⁤⁤​​‍​﻿﻿‍‍​‍​‌⁣​‍​⁣⁡⁢​⁣‌⁢⁢⁢‬​‬‍‌⁢⁡‌​⁤‌‌‌​⁡‌⁣⁡‬‬⁤入职业务手册 - 飞书云文档",
+            "type": "url",
+            "url": "https://ii0yulo6bxi.feishu.cn/wiki/Z6LpwvhFFibNZUkMIltcksUsnHh"
+         }, {
+            "date_added": "13436249390537805",
+            "date_last_used": "13436434571003023",
+            "guid": "442ca796-0eff-4fad-beb3-8a4b5a749c88",
+            "id": "11",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "Helpdesk : Clipto, Inc.",
+            "type": "url",
+            "url": "https://cliptoinc.freshdesk.com/a/tickets/filters/search?orderBy=created_at&orderType=desc&q[]=tags%3Fis_in%3A%5B%22Confirmed%22%5D&q[]=status%3Fis_in%3A%5B2%2C3%2C4%5D&ref=all_tickets"
+         }, {
+            "date_added": "13436856040182325",
+            "date_last_used": "0",
+            "guid": "d924fa64-f48f-46da-afcd-fb3c580b8256",
+            "id": "12",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "‍‍﻿‬⁤‍​﻿⁤‬﻿⁤‬﻿‌‍​⁣﻿⁢﻿​​﻿⁢﻿​⁤‍⁤⁤​​​​‬⁤‍​​⁤​‬‬‬⁣​⁣⁡‍AI订阅补贴统计 - 飞书云文档",
+            "type": "url",
+            "url": "https://ii0yulo6bxi.feishu.cn/wiki/NfAUwE0GPio4hCkp8KLc5YApn6g"
+         }, {
+            "date_added": "13437136606644775",
+            "date_last_used": "0",
+            "guid": "1b8b1264-53c2-4e4e-8e87-9e4df8ffc4fa",
+            "id": "13",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "新聊天记录 - 克劳德",
+            "type": "url",
+            "url": "https://claude.ai/new"
+         }, {
+            "date_added": "13437469669568745",
+            "date_last_used": "0",
+            "guid": "7ad1474d-a91b-4517-a5e1-b1f58e2bf4b8",
+            "id": "14",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "‌‍﻿​⁢⁤‌​‍​​⁣⁢⁡⁢‬‬‍⁡⁡‬​​⁡‍‌‌⁣⁤⁢⁢⁤⁢⁡⁢​​​‌⁢‌⁢‬​​‌⁣⁣⁡​线上质量反馈表 - 飞书云文档",
+            "type": "url",
+            "url": "https://ii0yulo6bxi.feishu.cn/wiki/H47DwDOFvif9CSkTJ44cA7YbnJs?table=tblYSzJPEAIBczTq&view=vewamHBioK"
+         }, {
+            "date_added": "13437569825862815",
+            "date_last_used": "0",
+            "guid": "386bdfc3-2500-43de-a6b3-225507d25b2d",
+            "id": "15",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "CliptoPulse · 性能监控与 DAGSC 晨报工作台",
+            "type": "url",
+            "url": "http://127.0.0.1:8766/#monitor"
+         }, {
+            "date_added": "13438060261020812",
+            "date_last_used": "0",
+            "guid": "2d6efed5-8c6a-474e-9f8a-07faa20bdd8f",
+            "id": "16",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "Page not found · GitHub",
+            "type": "url",
+            "url": "https://github.com/Clipto-AI/clipto-mac/pull/736"
+         }, {
+            "date_added": "13438170611209323",
+            "date_last_used": "0",
+            "guid": "8590d24f-6180-4637-853e-2b83344758a8",
+            "id": "17",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "‌​‬⁣⁣​⁡​‬‬‌‬​‌⁣⁡﻿﻿​‬​‬‍​⁢⁢⁣﻿﻿‬​‍‌⁢​‬‍⁣‌‌‬​​​﻿‌‍‌⁣​质效周会 - 飞书云文档",
+            "type": "url",
+            "url": "https://ii0yulo6bxi.feishu.cn/wiki/McdSwRYXNiV08NkTayuckDXKnge"
+         }, {
+            "date_added": "13439889084912956",
+            "date_last_used": "0",
+            "guid": "39474d1c-ad5e-48d1-ae38-366861e8f7bb",
+            "id": "18",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "Helpdesk : Clipto, Inc.",
+            "type": "url",
+            "url": "https://cliptoinc.freshdesk.com/a/tickets/filters/search?orderBy=created_at&orderType=desc&q[]=status%3Fis_in%3A%5B3%2C2%5D&q[]=tags%3Fis_in%3A%5B%22Confirmed%22%5D&ref=all_tickets"
+         } ],
+         "date_added": "13440235800912495",
+         "date_last_used": "0",
+         "date_modified": "13439889084912956",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "6",
+         "name": "其他书签",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13440235800912495",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "7",
+         "name": "移动设备书签",
+         "type": "folder"
+      }
+   },
+   "sync_metadata": "CqgBCocBCIiBAhKAASAAkgFsCmoKDmNocm9tZV9zeW5jX2JtEgU1MSFibRoSCagX/yxaYgYAEagX/yxaYgYAIjQJ0zNlLFpiBgAQAxnA74v8rImXCSABKhw1MSFibS9mZDo5MTYzNzIzNTU5NDY4ODkzMTYxKbDyAC1aYgYA6gEMCPXC79gGEKDzmuUCEgAqGERYc0pOR3lZNnE0YjQ3UEFzc1RMZlE9PUgDEsEBCAYSvAEKHFljU1RvbnZFU1B3cUNzNEwyY3JWaHY2OEw5OD0SZlo6QURxdEFaeVhFYi9iNSsxczVQZnFuOFd3NFVVa1RYblJPbDBWRmZ2VmZTT1U2cU5sVC9SZm5jc2FrTE9OamQwb0lvK0xXRFVzQmRwUy9nWUpXdHVIa1R0R1llbWRONDFqVEE9PRgAIAAoADCjnd+ItpiYAzgAQABKHG9QVmtod0JSYlY2NUtDV1IyK0lPTkhXb091OD1lAAAAABKpAQgFEqQBChx5eEovNmZ2a2VjcjdrcDVFUXpCNHRXTHBkYkU9Ek5aOkFEcXRBWnozc05weVdJVTMwVXQyOHJpdzVKVEtIcFdEY1FLVFJFaXI0c2hJbWR6cUJ2czYrQ2gwRmVrR0ZjSnBxY1RJUVlkZ1dzcjAYACAAKAAwo53fiLaYmAM4AEAAShxhUkNXTGdoRjliNUlucUtJRHZ1Si9qdlFrRmM9ZQAAAAAS7AEICRLnAQocSUloSDN2SzFhWExGRzQ3VmduclYzaFQ3a0NzPRJmWjpBRHF0QVp6L3doR09xMVlrZjNMMWFHa2ZnVno5a210RVdBanlXWmN5engyVFlMOFRPUzBxZTNIZENTWEg1ZXE4UmVGR3Z5Z0VHblhhU012WGRCdTRzdlhhdmRkcUhnbm11Zz09GAAgACgAML603viF9ZYDOPuNs/GKNED7jbPxijRKHGNrK0NjTldZQnE3TmhWZ2RPWWpjRUdCbGRQMD1aHyIdpUlIMWtCOWdTN29WNXI1citsZmxGNENZZ2pMOD1lZsODuRLsAQgMEucBChxHaEhQa253TzNzaE9xSllXRGFVMUloODNpMjA9EmZaOkFEcXRBWnovd2hHT3ExWWtmM0wxYUdrZmdWejlER0R2NUpPNnJ2NlB6MEs5d2lUbXd2MEwrSVp2VHNOUzhCaDRWVFBEZEJVeVcrSkFQdTc1enNRUUJoQmJzOER5WVJ0MmRnPT0YACAAKAAwz4Kl9pjFlwM4+qXGkpU0QPqlxpKVNEocUTFBbk9ZdlIySGRRdDAzK0Jabm80S3J3RjZnPVofIh30TFVRdFBIc0RyL096ZkwydW4zc1FPdkdzVDQ4PWUtaXfNEuwBCBAS5wEKHGxEbExDdzZlanpib3g1RlB5VHM3Y3FDYkpMOD0SZlo6QURxdEFaei93aEdPcTFZa2YzTDFhR2tmZ1Z6OVZsNzBueUVnRFlFdndyQTZMSk5rTUtVZUV4MDQrTUhHVVlNaFhNTzVRVmk0YUcvWVNFUE8wMDc3SlY1YTN0YWVjcnQ1N3c9PRgAIAAoADDj88f/nuiXAzigjeLQmTRAoI3i0Jk0ShxaaW1wTkVoNTF5YmE5S1c1anU5M3EvcndQdE09Wh8iHf9qcVRiUmVIc1hIWTZRTzhtZXZmUVpBQ3pyRVE9ZdeRPTkS7AEIChLnAQocTURsRUNWaEdHK0c5TDcvSTBFc2EycjB5ME8wPRJmWjpBRHF0QVp6L3doR09xMVlrZjNMMWFHa2ZnVno5Uk1MWWZ2MjFDdTAzc0FlS1UvK0kxU3JRWFArNEFaaE5wdzdlTFNhU292YWh3UTM1R3FlUno4YmRuQnMwa0UrZEJGdU4xUT09GAAgAigCMIaMt92IspgDOKn1w/GKNECGwKqKozRKHC9ueWtlWDk1RHZCcnJTcmhrUXpVcEJncytibz1aHyId0nhFcmxuKzhHb0NvZ1FNbDZqUC9ZeFU3NVU5QT1lqjZEhxLtAQgREugBChxLNUpJUVRYTHVwTDF5eHFncnIzeTNCK1E0em89EmZaOkFEcXRBWnovd2hHT3ExWWtmM0wxYUdrZmdWejlHTGZLZ2czTDJyczdJb09uck5vT3c5a215UjRkZEJHcGtIK2xzZW1kN3I5REx5RFMzU1ZTSkNsUWIzL1lkWllTRUpMNXdnPT0YACAAKAAwj/TEirrrlwM4k6yxhZo0QJOssYWaNEocRDJ2ZkpjbWtFc0ViVzZLTXZOWjBDZVRDVlprPVogIh7/tUU3M1RIK2MvMmtwNUh5Vkx2SitOcmk0Rm5LND1lqjZEhxLrAQgIEuYBChxlYkYwdjRlalJVZHMvWm5TQWZseG9lQU9vdlE9EmZaOkFEcXRBWnovd2hHT3ExWWtmM0wxYUdrZmdWejlJZnljb3diTVFSemF2L3U0c0orS0NoMGhLd1I2STQrNHRyc1pDSWM0OUROYk9zVjlQRXBNczMwM3RST2NGRG9UUkE3dGFRPT0YACAAKAAw7t6x6Z7wlgM4lpHVooo0QJaR1aKKNEocNnRIRzNQMFNKelNnckk4YVM2ZTVYd0lneENvPVoeIhxLQ2tEb3RxaXluelJXYnUwbUMvZldVZ1lSNTg9Zd4ZQYES7AEIDxLnAQoceHppU2JWOTl3SFJoU0lPS09SOVMycjcyU00wPRJmWjpBRHF0QVp6L3doR09xMVlrZjNMMWFHa2ZnVno5YTc2bGxjd0JiTXI3R245aUl1dVMvWlNaYVdIdnh1VGc1azFhTDZKNE9iby9iSVpPLzRwN3VxTW90d052QUczMWE0NlhBUT09GAAgACgAMKes5/372ZcDOO2o9OaXNEDtqPTmlzRKHFpOV21rZldqeVJpYURLUUpzaUp1V1o2dWVUOD1aHyId/lpJeWplS1A0S29nMTEwRGJNTFBka2Fqai9iZz1lAAAAABLsAQgNEucBChxlYS9zcVVxdUlrVnpnUC8veEtYTG5MdmlsSEE9EmZaOkFEcXRBWnovd2hHT3ExWWtmM0wxYUdrZmdWejkyYTJZVGJSRnFjTE1BcThVcUdpTU96bTJUY0NJRlVwaytNVUlZOEhoYlZJMCsrYzlaK3BOTGprd3NONG13cUR5M1VUUy9nPT0YACAAKAAwrrDgjq7NlwM4uduqmJY0QLnbqpiWNEocTG8rdGVuVGNGRVdVMDF1dEo0bGJOVmdPVXR3PVofIh36Y1BSWnZUcGdLMW1pS2ZPUTc5WDBFblllVkRzPWUJ9HISEu0BCBIS6AEKHDVGRjkxVUJRTVN3czFsN043TG5PSG5UaWpzYz0SZlo6QURxdEFaei93aEdPcTFZa2YzTDFhR2tmZ1Z6OStxTzQ3aWZBVFJZZUhIMkMyNjBnUVdVTmNoUmZOc2doYjl2WW4rc2ZoeXZ6Y25BWWNjMXB3dzVkMU82eXFsU3VoWkNpN3c9PRgAIAAoADCArNPyu52YAzjz0+i4oDRA89PouKA0ShxmeUdhd1B0MS82aEYvMVVhQTNnUHFwZUdMNFE9WiAiHv/aQllyS0R2dWFNUHY5WnVBajI0dERuTm1pV2Y4PWVAfQTlEuwBCA4S5wEKHE5oQ0tpdXFwYzN0dmFXZjJKT242clRqVGREaz0SZlo6QURxdEFaei93aEdPcTFZa2YzTDFhR2tmZ1Z6OU1IdkpqRHJJcnFUUWVrNWdKYXY2VGZpQmVZRTZWWnlWVlY4TWc0WXhtTWliRU5rM04vbG5WK0tzc2ZCUWM0Wk9UcEZxUUE9PRgAIAAoADDe4baZkbCYAzjsoZO3lzRAnJDT6qI0Shx0VWNDWHo5Z0Y4dDgzYk43T1htQUxKZUxES289Wh8iHf1hVXduT3RQUkt0bHgxbnhIZW9adDBrZTFNbEk9ZS1pd80S7AEICxLnAQocS0JEVzBMNTRXNW5DVG5RUzBrRktTWFFYcWI0PRJmWjpBRHF0QVp6L3doR09xMVlrZjNMMWFHa2ZnVno5N0VVTnovcHhBaGV4L29YSENVcW03TlVTdzFxR04zNUVKZ2NsSUJsUmZwSVN3S1R1OG90RmZEUjYwY2kvdmNYRytnMVk5UT09GAAgACgAMM7RpOr2uJcDOMyro/GSNEDMq6PxkjRKHFFZd1dNVzhBbFg4anhhblkwZFRuekpvOGV5Yz1aHyId6UpHM0NKUEwxYUNHblNNZ1oyZmduR3hIT0JnMD1lQH0E5RLBAQgHErwBChxuamdEdTg4ZUNydlhwODZwRDdmSEdjcUZwODg9EmZaOkFEcXRBWndiajlOOHc1MXA4dG4yTkliTVpTbFlaZ3JYMU9kVW93UGtudkg5ODlCYlBYWGxwMzZESlM2ZjZsZE5Wb1FwSEJiL25nQy9YNDM5TDJqSllMWEpCd2IrT3d2cjhBPT0YACAAKAAwo53fiLaYmAM4AEAAShx5ek5CMDFjbjU0QTdjUlUwdVQrL1BnbVR0VW89ZQAAAAAwATgA",
+   "version": 1
+}

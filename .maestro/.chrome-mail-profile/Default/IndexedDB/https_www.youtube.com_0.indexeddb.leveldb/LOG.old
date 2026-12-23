@@ -1,0 +1,75 @@
+2026/12/11-22:21:55.300 cd17a2f Reusing MANIFEST /Users/zhaoshuang/Downloads/autotest/.maestro/.chrome-mail-profile/Default/IndexedDB/https_www.youtube.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/11-22:21:55.301 cd17a2f Recovering log #19
+2026/12/11-22:21:55.301 cd17a2f Reusing old log /Users/zhaoshuang/Downloads/autotest/.maestro/.chrome-mail-profile/Default/IndexedDB/https_www.youtube.com_0.indexeddb.leveldb/000019.log 
+2026/12/12-04:37:57.580 cd17a37 Level-0 table #24: started
+2026/12/12-04:37:57.614 cd17a37 Level-0 table #24: 2114282 bytes OK
+2026/12/12-04:37:57.617 cd17a37 Delete type=0 #19
+2026/12/12-05:13:47.308 cd17a34 Compacting 1@1 + 1@2 files
+2026/12/12-05:13:47.322 cd17a34 Generated table #25@1: 755 keys, 52789 bytes
+2026/12/12-05:13:47.322 cd17a34 Compacted 1@1 + 1@2 files => 52789 bytes
+2026/12/12-05:13:47.324 cd17a34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/12-05:13:47.324 cd17a34 Delete type=2 #21
+2026/12/12-05:13:47.324 cd17a34 Delete type=2 #24
+2026/12/12-13:05:36.188 cd17a34 Level-0 table #27: started
+2026/12/12-13:05:36.223 cd17a34 Level-0 table #27: 2011649 bytes OK
+2026/12/12-13:05:36.226 cd17a34 Delete type=0 #23
+2026/12/12-13:45:49.498 cd17a2f Compacting 1@1 + 1@2 files
+2026/12/12-13:45:49.505 cd17a2f Generated table #28@1: 971 keys, 53877 bytes
+2026/12/12-13:45:49.505 cd17a2f Compacted 1@1 + 1@2 files => 53877 bytes
+2026/12/12-13:45:49.507 cd17a2f compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/12-13:45:49.507 cd17a2f Delete type=2 #27
+2026/12/12-13:45:49.507 cd17a2f Delete type=2 #25
+2026/12/12-21:22:49.221 cd17a37 Level-0 table #30: started
+2026/12/12-21:22:49.253 cd17a37 Level-0 table #30: 2154118 bytes OK
+2026/12/12-21:22:49.256 cd17a37 Delete type=0 #26
+2026/12/12-22:03:01.111 cd17a34 Compacting 1@1 + 1@2 files
+2026/12/12-22:03:01.120 cd17a34 Generated table #31@1: 1203 keys, 65189 bytes
+2026/12/12-22:03:01.120 cd17a34 Compacted 1@1 + 1@2 files => 65189 bytes
+2026/12/12-22:03:01.122 cd17a34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/12-22:03:01.122 cd17a34 Delete type=2 #28
+2026/12/12-22:03:01.122 cd17a34 Delete type=2 #30
+2026/12/13-05:50:20.217 cd17a34 Level-0 table #33: started
+2026/12/13-05:50:20.235 cd17a34 Level-0 table #33: 2123232 bytes OK
+2026/12/13-05:50:20.238 cd17a34 Delete type=0 #29
+2026/12/13-06:35:32.480 cd17a34 Compacting 1@1 + 1@2 files
+2026/12/13-06:35:32.493 cd17a34 Generated table #34@1: 1412 keys, 60360 bytes
+2026/12/13-06:35:32.493 cd17a34 Compacted 1@1 + 1@2 files => 60360 bytes
+2026/12/13-06:35:32.495 cd17a34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/13-06:35:32.495 cd17a34 Delete type=2 #33
+2026/12/13-06:35:32.495 cd17a34 Delete type=2 #31
+2026/12/13-14:17:46.735 cd17a34 Level-0 table #36: started
+2026/12/13-14:17:46.757 cd17a34 Level-0 table #36: 2128738 bytes OK
+2026/12/13-14:17:46.761 cd17a34 Delete type=0 #32
+2026/12/13-14:56:57.888 cd17a34 Compacting 1@1 + 1@2 files
+2026/12/13-14:56:57.912 cd17a34 Generated table #37@1: 1635 keys, 70672 bytes
+2026/12/13-14:56:57.912 cd17a34 Compacted 1@1 + 1@2 files => 70672 bytes
+2026/12/13-14:56:57.913 cd17a34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/13-14:56:57.914 cd17a34 Delete type=2 #34
+2026/12/13-14:56:57.914 cd17a34 Delete type=2 #36
+2026/12/13-22:45:16.702 cd17a37 Level-0 table #39: started
+2026/12/13-22:45:16.715 cd17a37 Level-0 table #39: 2109775 bytes OK
+2026/12/13-22:45:16.719 cd17a37 Delete type=0 #35
+2026/12/13-23:25:26.291 cd17a34 Compacting 1@1 + 1@2 files
+2026/12/13-23:25:26.321 cd17a34 Generated table #40@1: 1852 keys, 75322 bytes
+2026/12/13-23:25:26.321 cd17a34 Compacted 1@1 + 1@2 files => 75322 bytes
+2026/12/13-23:25:26.324 cd17a34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/13-23:25:26.324 cd17a34 Delete type=2 #39
+2026/12/13-23:25:26.324 cd17a34 Delete type=2 #37
+2026/12/14-07:12:41.900 cd17a34 Level-0 table #42: started
+2026/12/14-07:12:41.921 cd17a34 Level-0 table #42: 2130991 bytes OK
+2026/12/14-07:12:41.923 cd17a34 Delete type=0 #38
+2026/12/14-07:52:54.121 cd17a34 Compacting 1@1 + 1@2 files
+2026/12/14-07:52:54.134 cd17a34 Generated table #43@1: 2073 keys, 85989 bytes
+2026/12/14-07:52:54.134 cd17a34 Compacted 1@1 + 1@2 files => 85989 bytes
+2026/12/14-07:52:54.136 cd17a34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/14-07:52:54.136 cd17a34 Delete type=2 #42
+2026/12/14-07:52:54.136 cd17a34 Delete type=2 #40
+2026/12/14-15:41:59.158 cd17a34 Level-0 table #45: started
+2026/12/14-15:41:59.396 cd17a34 Level-0 table #45: 2072901 bytes OK
+2026/12/14-15:41:59.407 cd17a34 Delete type=0 #41
+2026/12/16-14:23:56.028 cd17a34 Compacting 1@1 + 1@2 files
+2026/12/16-14:23:56.114 cd17a34 Generated table #46@1: 2319 keys, 97867 bytes
+2026/12/16-14:23:56.114 cd17a34 Compacted 1@1 + 1@2 files => 97867 bytes
+2026/12/16-14:23:56.117 cd17a34 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/16-14:23:56.122 cd17a34 Delete type=2 #43
+2026/12/16-14:23:56.123 cd17a34 Delete type=2 #45

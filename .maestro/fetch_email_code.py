@@ -22,13 +22,7 @@ def load_gmail_password():
     env_password = os.environ.get("GMAIL_PASSWORD", "").strip()
     if env_password:
         return env_password
-    secret_path = os.path.join(ROOT, ".gmail-password")
-    if os.path.isfile(secret_path):
-        with open(secret_path, encoding="utf-8") as handle:
-            file_password = handle.read().strip()
-        if file_password:
-            return file_password
-    raise SystemExit("缺少 Gmail 密码：请设置环境变量 GMAIL_PASSWORD，或写入未提交的 .maestro/.gmail-password")
+    raise SystemExit("缺少 Gmail 密码：请设置环境变量 GMAIL_PASSWORD")
 
 
 PASSWORD = load_gmail_password()

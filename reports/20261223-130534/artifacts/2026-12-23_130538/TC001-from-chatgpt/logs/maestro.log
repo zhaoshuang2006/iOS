@@ -1,0 +1,740 @@
+13:05:54.513 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+13:05:54.515 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+13:05:54.515 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+13:05:54.515 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+13:05:54.516 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Don.t allow" is visible RUNNING
+13:05:54.670 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 关闭 ChatGPT 通知询问 RUNNING
+13:05:54.803 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Don’t allow, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[429,1412][652,1480], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=429, y=1412, width=223, height=68))
+13:05:55.857 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+13:05:55.862 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1446) using hierarchy based logic for wait
+13:05:57.583 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+13:05:57.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 关闭 ChatGPT 通知询问 COMPLETED
+13:05:57.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Don.t allow" is visible COMPLETED
+13:05:57.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认跳转 ChatGPT 且输入框默认文案正确 RUNNING
+13:05:58.040 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认跳转 ChatGPT 且输入框默认文案正确 COMPLETED
+13:05:58.040 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot ChatGPT 默认文案 RUNNING
+13:05:58.043 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+13:05:58.044 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+13:05:58.365 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot ChatGPT 默认文案 COMPLETED
+13:05:58.366 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 返回 Clipto RUNNING
+13:05:58.366 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+13:05:58.367 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+13:05:58.367 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 拉起 Clipto（不改权限、不 clearState） RUNNING
+13:06:06.577 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:06.998 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.htc.launcher.permission.READ_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.htc.launcher.permission.READ_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.097 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.htc.launcher.permission.UPDATE_SHORTCUT for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.htc.launcher.permission.UPDATE_SHORTCUT
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.209 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.sonyericsson.home.permission.BROADCAST_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.sonyericsson.home.permission.BROADCAST_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.310 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.sonymobile.home.permission.PROVIDER_INSERT_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.sonymobile.home.permission.PROVIDER_INSERT_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.398 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.anddoes.launcher.permission.UPDATE_COUNT for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.anddoes.launcher.permission.UPDATE_COUNT
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.444 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.majeur.launcher.permission.UPDATE_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.majeur.launcher.permission.UPDATE_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.622 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.android.launcher.permission.CHANGE_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.android.launcher.permission.CHANGE_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.733 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.android.launcher.permission.READ_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.android.launcher.permission.READ_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:07.889 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.android.launcher.permission.WRITE_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.android.launcher.permission.WRITE_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:08.147 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission android.permission.READ_APP_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission android.permission.READ_APP_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:08.192 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.oppo.launcher.permission.READ_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.oppo.launcher.permission.READ_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:08.240 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.oppo.launcher.permission.WRITE_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.oppo.launcher.permission.WRITE_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:08.278 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission me.everything.badger.permission.BADGE_COUNT_READ for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission me.everything.badger.permission.BADGE_COUNT_READ
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:08.325 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission me.everything.badger.permission.BADGE_COUNT_WRITE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission me.everything.badger.permission.BADGE_COUNT_WRITE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:08.376 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.clipto.app
+13:06:08.470 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 拉起 Clipto（不改权限、不 clearState） COMPLETED
+13:06:08.471 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 等待 Clipto 回到前台 RUNNING
+13:06:09.837 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 等待 Clipto 回到前台 COMPLETED
+13:06:09.838 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 若落在首页则重新进入团队周会详情 RUNNING
+13:06:15.550 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+13:06:15.551 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 若落在首页则重新进入团队周会详情 SKIPPED
+13:06:15.551 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认已在 Clipto 详情页 RUNNING
+13:06:15.759 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认已在 Clipto 详情页 COMPLETED
+13:06:15.760 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 返回 Clipto COMPLETED
+13:06:15.760 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Continue in" is not visible RUNNING
+13:06:22.899 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+13:06:22.900 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Continue in" is not visible SKIPPED
+13:06:22.900 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认 Continue in 可见 RUNNING
+13:06:23.059 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认 Continue in 可见 COMPLETED
+13:06:23.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 再次点击 Continue in RUNNING
+13:06:23.205 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Continue in, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[308,2013][575,2078], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=308, y=2013, width=267, height=65))
+13:06:24.609 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+13:06:24.612 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (441, 2045) using hierarchy based logic for wait
+13:06:25.604 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+13:06:25.604 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 再次点击 Continue in COMPLETED
+13:06:25.604 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认弹窗再次出现 RUNNING
+13:06:25.730 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认弹窗再次出现 COMPLETED
+13:06:25.731 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 点击 Claude RUNNING
+13:06:25.853 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Claude, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[363,1857][501,1917], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=363, y=1857, width=138, height=60))
+13:06:27.352 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+13:06:27.353 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (432, 1887) using hierarchy based logic for wait
+13:06:29.467 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+13:06:29.468 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 点击 Claude COMPLETED
+13:06:29.468 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认跳转 Claude 且输入框默认文案正确 RUNNING
+13:06:29.744 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认跳转 Claude 且输入框默认文案正确 COMPLETED
+13:06:29.744 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot Claude 默认文案 RUNNING
+13:06:29.747 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+13:06:29.747 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+13:06:30.061 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot Claude 默认文案 COMPLETED
+13:06:30.062 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 再次返回 Clipto RUNNING
+13:06:30.063 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+13:06:30.063 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+13:06:30.063 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 拉起 Clipto（不改权限、不 clearState） RUNNING
+13:06:40.214 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:40.740 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.htc.launcher.permission.READ_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.htc.launcher.permission.READ_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:40.850 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.htc.launcher.permission.UPDATE_SHORTCUT for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.htc.launcher.permission.UPDATE_SHORTCUT
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:40.894 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.sonyericsson.home.permission.BROADCAST_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.sonyericsson.home.permission.BROADCAST_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:40.934 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.sonymobile.home.permission.PROVIDER_INSERT_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.sonymobile.home.permission.PROVIDER_INSERT_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:40.973 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.anddoes.launcher.permission.UPDATE_COUNT for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.anddoes.launcher.permission.UPDATE_COUNT
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.013 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.majeur.launcher.permission.UPDATE_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.majeur.launcher.permission.UPDATE_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.062 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.android.launcher.permission.CHANGE_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.android.launcher.permission.CHANGE_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.189 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.android.launcher.permission.READ_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.android.launcher.permission.READ_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.236 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.huawei.android.launcher.permission.WRITE_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.huawei.android.launcher.permission.WRITE_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.274 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission android.permission.READ_APP_BADGE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission android.permission.READ_APP_BADGE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.372 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.oppo.launcher.permission.READ_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.oppo.launcher.permission.READ_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.424 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission com.oppo.launcher.permission.WRITE_SETTINGS for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission com.oppo.launcher.permission.WRITE_SETTINGS
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.459 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission me.everything.badger.permission.BADGE_COUNT_READ for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission me.everything.badger.permission.BADGE_COUNT_READ
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.501 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission me.everything.badger.permission.BADGE_COUNT_WRITE for app com.clipto.app: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission me.everything.badger.permission.BADGE_COUNT_WRITE
+	at com.att.iqi.lib.Metric$$ExternalSyntheticBUOutline0.m(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:18)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:44)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:298)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:16)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:672)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:635)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:265)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:775)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:39)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:219)
+	at android.os.Binder.shellCommand(Binder.java:1124)
+	at android.os.Binder.onTransact(Binder.java:972)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:5381)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(qb/118173019 f834b0a709d9cc9236cbe380e8f6c603c6ba984a838f0cb9fe5ffde8c0a52700:0)
+	at android.os.Binder.execTransactInternal(Binder.java:1418)
+	at android.os.Binder.execTransact(Binder.java:1372)
+
+13:06:41.542 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.clipto.app
+13:06:41.702 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 拉起 Clipto（不改权限、不 clearState） COMPLETED
+13:06:41.702 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 等待 Clipto 回到前台 RUNNING
+13:06:42.473 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 等待 Clipto 回到前台 COMPLETED
+13:06:42.474 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 若落在首页则重新进入团队周会详情 RUNNING
+13:06:48.778 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+13:06:48.779 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 若落在首页则重新进入团队周会详情 SKIPPED
+13:06:48.780 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认已在 Clipto 详情页 RUNNING
+13:06:48.927 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认已在 Clipto 详情页 COMPLETED
+13:06:48.928 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 再次返回 Clipto COMPLETED
+13:06:48.928 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Continue in" is not visible RUNNING
+13:06:55.932 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+13:06:55.932 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Continue in" is not visible SKIPPED
+13:06:55.932 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认 Continue in 再次可见 RUNNING
+13:06:56.054 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认 Continue in 再次可见 COMPLETED
+13:06:56.056 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 第三次点击 Continue in RUNNING
+13:06:56.176 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Continue in, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[308,2013][575,2078], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=308, y=2013, width=267, height=65))
+13:06:57.738 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+13:06:57.739 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (441, 2045) using hierarchy based logic for wait
+13:06:58.645 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+13:06:58.646 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 第三次点击 Continue in COMPLETED
+13:06:58.646 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认弹窗出现 Gemini RUNNING
+13:06:58.761 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认弹窗出现 Gemini COMPLETED
+13:06:58.762 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 点击 Gemini RUNNING
+13:06:58.882 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Gemini, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[363,1998][504,2058], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=363, y=1998, width=141, height=60))
+13:07:01.132 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+13:07:01.135 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (433, 2028) using hierarchy based logic for wait
+13:07:02.695 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+13:07:02.697 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 点击 Gemini COMPLETED
+13:07:02.697 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认已跳转至 Gemini RUNNING
+13:07:02.863 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认已跳转至 Gemini COMPLETED
+13:07:02.864 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot Gemini 已打开 RUNNING
+13:07:02.865 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+13:07:02.866 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+13:07:03.430 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot Gemini 已打开 COMPLETED
+13:07:03.431 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 清理本脚本产生的全部下载文件 RUNNING
+13:07:03.431 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 按累计路径从手机删除本脚本下载文件 RUNNING
+13:07:03.855 [ INFO] maestro.orchestra.Orchestra.executeCommands$lambda$26$lambda$24: JsConsole: no download paths to delete
+13:07:03.855 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 按累计路径从手机删除本脚本下载文件 COMPLETED
+13:07:03.856 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认本脚本下载文件已全部删除 RUNNING
+13:07:03.861 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认本脚本下载文件已全部删除 COMPLETED
+13:07:03.862 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run ${console.log('downloadDeletedCount=' + output.downloadDeletedCount)} RUNNING
+13:07:03.864 [ INFO] maestro.orchestra.Orchestra.executeCommands$lambda$26$lambda$24: JsConsole: downloadDeletedCount=0
+13:07:03.864 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run ${console.log('downloadDeletedCount=' + output.downloadDeletedCount)} COMPLETED
+13:07:03.864 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 下载文件清理完成 RUNNING
+13:07:03.864 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+13:07:03.865 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+13:07:04.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 下载文件清理完成 COMPLETED
+13:07:04.338 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 清理本脚本产生的全部下载文件 COMPLETED

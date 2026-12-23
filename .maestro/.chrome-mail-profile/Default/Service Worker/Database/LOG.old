@@ -1,0 +1,5 @@
+2026/12/22-20:18:23.967 a404bd Recovering log #3
+2026/12/22-20:18:23.967 a404bd Level-0 table #3: started
+2026/12/22-20:18:23.983 a404bd Level-0 table #3: 17065 bytes OK
+2026/12/22-20:18:24.005 a404bd Delete type=0 #3
+2026/12/22-20:18:24.007 a404bd Delete type=3 #1

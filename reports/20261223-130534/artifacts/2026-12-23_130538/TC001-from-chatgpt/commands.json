@@ -1,0 +1,2095 @@
+[ {
+  "command" : {
+    "defineVariablesCommand" : {
+      "env" : {
+        "MAESTRO_FILENAME" : "TC001-from-chatgpt",
+        "MAESTRO_DEVICE_UDID" : "adb-R5CY73ZN2ZA-XXCy6u._adb-tls-connect._tcp",
+        "MAESTRO_SHARD_ID" : "1",
+        "MAESTRO_SHARD_INDEX" : "0"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002354512,
+    "duration" : 2,
+    "sequenceNumber" : 0,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "defineVariablesCommand" : {
+        "env" : {
+          "MAESTRO_FILENAME" : "TC001-from-chatgpt",
+          "MAESTRO_DEVICE_UDID" : "adb-R5CY73ZN2ZA-XXCy6u._adb-tls-connect._tcp",
+          "MAESTRO_SHARD_ID" : "1",
+          "MAESTRO_SHARD_INDEX" : "0"
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "applyConfigurationCommand" : {
+      "config" : {
+        "appId" : "com.clipto.app",
+        "ext" : {
+          "jsEngine" : "graaljs"
+        }
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002354515,
+    "duration" : 0,
+    "sequenceNumber" : 1,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "applyConfigurationCommand" : {
+        "config" : {
+          "appId" : "com.clipto.app",
+          "ext" : {
+            "jsEngine" : "graaljs"
+          }
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "tapOnElement" : {
+          "selector" : {
+            "textRegex" : "Don.t allow",
+            "optional" : false
+          },
+          "retryIfNoChange" : false,
+          "waitUntilVisible" : false,
+          "longPress" : false,
+          "label" : "关闭 ChatGPT 通知询问",
+          "optional" : false
+        }
+      } ],
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Don.t allow",
+          "optional" : false
+        }
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002354515,
+    "duration" : 3069,
+    "sequenceNumber" : 2,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "tapOnElement" : {
+            "selector" : {
+              "textRegex" : "Don.t allow",
+              "optional" : false
+            },
+            "retryIfNoChange" : false,
+            "waitUntilVisible" : false,
+            "longPress" : false,
+            "label" : "关闭 ChatGPT 通知询问",
+            "optional" : false
+          }
+        } ],
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Don.t allow",
+            "optional" : false
+          }
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "tapOnElement" : {
+      "selector" : {
+        "textRegex" : "Don.t allow",
+        "optional" : false
+      },
+      "retryIfNoChange" : false,
+      "waitUntilVisible" : false,
+      "longPress" : false,
+      "label" : "关闭 ChatGPT 通知询问",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002354670,
+    "duration" : 2914,
+    "sequenceNumber" : 3,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "tapOnElement" : {
+        "selector" : {
+          "textRegex" : "Don.t allow",
+          "optional" : false
+        },
+        "retryIfNoChange" : false,
+        "waitUntilVisible" : false,
+        "longPress" : false,
+        "label" : "关闭 ChatGPT 通知询问",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "(?si)From the following transcript:.*https://www\\.clipto\\.com.*I want to",
+          "optional" : false
+        }
+      },
+      "timeout" : "30000",
+      "label" : "确认跳转 ChatGPT 且输入框默认文案正确",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002357584,
+    "duration" : 456,
+    "sequenceNumber" : 4,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "(?si)From the following transcript:.*https://www\\.clipto\\.com.*I want to",
+            "optional" : false
+          }
+        },
+        "timeout" : "30000",
+        "label" : "确认跳转 ChatGPT 且输入框默认文案正确",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "takeScreenshotCommand" : {
+      "path" : "ChatGPT 默认文案",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002358040,
+    "duration" : 325,
+    "sequenceNumber" : 5,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "takeScreenshotCommand" : {
+        "path" : "ChatGPT 默认文案",
+        "optional" : false
+      }
+    },
+    "artifacts" : [ {
+      "type" : "TAKE_SCREENSHOT",
+      "path" : "takeScreenshot/ChatGPT 默认文案.png"
+    } ]
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "applyConfigurationCommand" : {
+          "config" : {
+            "appId" : "com.clipto.app"
+          },
+          "optional" : false
+        }
+      }, {
+        "launchAppCommand" : {
+          "appId" : "com.clipto.app",
+          "stopApp" : false,
+          "label" : "拉起 Clipto（不改权限、不 clearState）",
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "Summary|Transcript|All files|Start Recording",
+              "optional" : false
+            }
+          },
+          "timeout" : "20000",
+          "label" : "等待 Clipto 回到前台",
+          "optional" : false
+        }
+      }, {
+        "runFlowCommand" : {
+          "commands" : [ {
+            "runFlowCommand" : {
+              "commands" : [ {
+                "tapOnPointV2Command" : {
+                  "point" : "93%,7%",
+                  "retryIfNoChange" : false,
+                  "longPress" : false,
+                  "label" : "关闭 Follow-ups 全量页",
+                  "optional" : false
+                }
+              } ],
+              "condition" : {
+                "visible" : {
+                  "textRegex" : "To Do.*|Completed follow-ups will appear here",
+                  "optional" : false
+                }
+              },
+              "optional" : false
+            }
+          }, {
+            "repeatCommand" : {
+              "times" : "4",
+              "commands" : [ {
+                "runFlowCommand" : {
+                  "commands" : [ {
+                    "tapOnPointV2Command" : {
+                      "point" : "7%,7%",
+                      "retryIfNoChange" : false,
+                      "longPress" : false,
+                      "optional" : false
+                    }
+                  } ],
+                  "condition" : {
+                    "notVisible" : {
+                      "textRegex" : "Start Recording|All files",
+                      "optional" : false
+                    }
+                  },
+                  "optional" : false
+                }
+              } ],
+              "optional" : false
+            }
+          }, {
+            "assertConditionCommand" : {
+              "condition" : {
+                "visible" : {
+                  "textRegex" : "All files|Start Recording",
+                  "optional" : false
+                }
+              },
+              "timeout" : "20000",
+              "label" : "确认已在首页",
+              "optional" : false
+            }
+          }, {
+            "tapOnElement" : {
+              "selector" : {
+                "textRegex" : "团队周会.*",
+                "below" : {
+                  "textRegex" : "All files",
+                  "optional" : false
+                },
+                "optional" : false
+              },
+              "retryIfNoChange" : false,
+              "waitUntilVisible" : false,
+              "longPress" : false,
+              "label" : "重新打开团队周会文件",
+              "optional" : false
+            }
+          }, {
+            "assertConditionCommand" : {
+              "condition" : {
+                "visible" : {
+                  "textRegex" : "Summary|Transcript",
+                  "optional" : false
+                }
+              },
+              "timeout" : "60000",
+              "label" : "确认已进入详情",
+              "optional" : false
+            }
+          } ],
+          "condition" : {
+            "notVisible" : {
+              "textRegex" : "Summary|Transcript",
+              "optional" : false
+            }
+          },
+          "label" : "若落在首页则重新进入团队周会详情",
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "Summary|Transcript",
+              "optional" : false
+            }
+          },
+          "label" : "确认已在 Clipto 详情页",
+          "optional" : false
+        }
+      } ],
+      "sourceDescription" : "_return_clipto_detail.yaml",
+      "config" : {
+        "appId" : "com.clipto.app"
+      },
+      "label" : "返回 Clipto",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002358366,
+    "duration" : 17394,
+    "sequenceNumber" : 6,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "applyConfigurationCommand" : {
+            "config" : {
+              "appId" : "com.clipto.app"
+            },
+            "optional" : false
+          }
+        }, {
+          "launchAppCommand" : {
+            "appId" : "com.clipto.app",
+            "stopApp" : false,
+            "label" : "拉起 Clipto（不改权限、不 clearState）",
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "Summary|Transcript|All files|Start Recording",
+                "optional" : false
+              }
+            },
+            "timeout" : "20000",
+            "label" : "等待 Clipto 回到前台",
+            "optional" : false
+          }
+        }, {
+          "runFlowCommand" : {
+            "commands" : [ {
+              "runFlowCommand" : {
+                "commands" : [ {
+                  "tapOnPointV2Command" : {
+                    "point" : "93%,7%",
+                    "retryIfNoChange" : false,
+                    "longPress" : false,
+                    "label" : "关闭 Follow-ups 全量页",
+                    "optional" : false
+                  }
+                } ],
+                "condition" : {
+                  "visible" : {
+                    "textRegex" : "To Do.*|Completed follow-ups will appear here",
+                    "optional" : false
+                  }
+                },
+                "optional" : false
+              }
+            }, {
+              "repeatCommand" : {
+                "times" : "4",
+                "commands" : [ {
+                  "runFlowCommand" : {
+                    "commands" : [ {
+                      "tapOnPointV2Command" : {
+                        "point" : "7%,7%",
+                        "retryIfNoChange" : false,
+                        "longPress" : false,
+                        "optional" : false
+                      }
+                    } ],
+                    "condition" : {
+                      "notVisible" : {
+                        "textRegex" : "Start Recording|All files",
+                        "optional" : false
+                      }
+                    },
+                    "optional" : false
+                  }
+                } ],
+                "optional" : false
+              }
+            }, {
+              "assertConditionCommand" : {
+                "condition" : {
+                  "visible" : {
+                    "textRegex" : "All files|Start Recording",
+                    "optional" : false
+                  }
+                },
+                "timeout" : "20000",
+                "label" : "确认已在首页",
+                "optional" : false
+              }
+            }, {
+              "tapOnElement" : {
+                "selector" : {
+                  "textRegex" : "团队周会.*",
+                  "below" : {
+                    "textRegex" : "All files",
+                    "optional" : false
+                  },
+                  "optional" : false
+                },
+                "retryIfNoChange" : false,
+                "waitUntilVisible" : false,
+                "longPress" : false,
+                "label" : "重新打开团队周会文件",
+                "optional" : false
+              }
+            }, {
+              "assertConditionCommand" : {
+                "condition" : {
+                  "visible" : {
+                    "textRegex" : "Summary|Transcript",
+                    "optional" : false
+                  }
+                },
+                "timeout" : "60000",
+                "label" : "确认已进入详情",
+                "optional" : false
+              }
+            } ],
+            "condition" : {
+              "notVisible" : {
+                "textRegex" : "Summary|Transcript",
+                "optional" : false
+              }
+            },
+            "label" : "若落在首页则重新进入团队周会详情",
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "Summary|Transcript",
+                "optional" : false
+              }
+            },
+            "label" : "确认已在 Clipto 详情页",
+            "optional" : false
+          }
+        } ],
+        "sourceDescription" : "_return_clipto_detail.yaml",
+        "config" : {
+          "appId" : "com.clipto.app"
+        },
+        "label" : "返回 Clipto",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "applyConfigurationCommand" : {
+      "config" : {
+        "appId" : "com.clipto.app"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002358366,
+    "duration" : 0,
+    "sequenceNumber" : 7,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "applyConfigurationCommand" : {
+        "config" : {
+          "appId" : "com.clipto.app"
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "launchAppCommand" : {
+      "appId" : "com.clipto.app",
+      "stopApp" : false,
+      "label" : "拉起 Clipto（不改权限、不 clearState）",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002358367,
+    "duration" : 10103,
+    "sequenceNumber" : 8,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "launchAppCommand" : {
+        "appId" : "com.clipto.app",
+        "stopApp" : false,
+        "label" : "拉起 Clipto（不改权限、不 clearState）",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Summary|Transcript|All files|Start Recording",
+          "optional" : false
+        }
+      },
+      "timeout" : "20000",
+      "label" : "等待 Clipto 回到前台",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002368471,
+    "duration" : 1365,
+    "sequenceNumber" : 9,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Summary|Transcript|All files|Start Recording",
+            "optional" : false
+          }
+        },
+        "timeout" : "20000",
+        "label" : "等待 Clipto 回到前台",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "runFlowCommand" : {
+          "commands" : [ {
+            "tapOnPointV2Command" : {
+              "point" : "93%,7%",
+              "retryIfNoChange" : false,
+              "longPress" : false,
+              "label" : "关闭 Follow-ups 全量页",
+              "optional" : false
+            }
+          } ],
+          "condition" : {
+            "visible" : {
+              "textRegex" : "To Do.*|Completed follow-ups will appear here",
+              "optional" : false
+            }
+          },
+          "optional" : false
+        }
+      }, {
+        "repeatCommand" : {
+          "times" : "4",
+          "commands" : [ {
+            "runFlowCommand" : {
+              "commands" : [ {
+                "tapOnPointV2Command" : {
+                  "point" : "7%,7%",
+                  "retryIfNoChange" : false,
+                  "longPress" : false,
+                  "optional" : false
+                }
+              } ],
+              "condition" : {
+                "notVisible" : {
+                  "textRegex" : "Start Recording|All files",
+                  "optional" : false
+                }
+              },
+              "optional" : false
+            }
+          } ],
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "All files|Start Recording",
+              "optional" : false
+            }
+          },
+          "timeout" : "20000",
+          "label" : "确认已在首页",
+          "optional" : false
+        }
+      }, {
+        "tapOnElement" : {
+          "selector" : {
+            "textRegex" : "团队周会.*",
+            "below" : {
+              "textRegex" : "All files",
+              "optional" : false
+            },
+            "optional" : false
+          },
+          "retryIfNoChange" : false,
+          "waitUntilVisible" : false,
+          "longPress" : false,
+          "label" : "重新打开团队周会文件",
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "Summary|Transcript",
+              "optional" : false
+            }
+          },
+          "timeout" : "60000",
+          "label" : "确认已进入详情",
+          "optional" : false
+        }
+      } ],
+      "condition" : {
+        "notVisible" : {
+          "textRegex" : "Summary|Transcript",
+          "optional" : false
+        }
+      },
+      "label" : "若落在首页则重新进入团队周会详情",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "SKIPPED",
+    "timestamp" : 1798002369838,
+    "duration" : 5713,
+    "sequenceNumber" : 10,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "runFlowCommand" : {
+            "commands" : [ {
+              "tapOnPointV2Command" : {
+                "point" : "93%,7%",
+                "retryIfNoChange" : false,
+                "longPress" : false,
+                "label" : "关闭 Follow-ups 全量页",
+                "optional" : false
+              }
+            } ],
+            "condition" : {
+              "visible" : {
+                "textRegex" : "To Do.*|Completed follow-ups will appear here",
+                "optional" : false
+              }
+            },
+            "optional" : false
+          }
+        }, {
+          "repeatCommand" : {
+            "times" : "4",
+            "commands" : [ {
+              "runFlowCommand" : {
+                "commands" : [ {
+                  "tapOnPointV2Command" : {
+                    "point" : "7%,7%",
+                    "retryIfNoChange" : false,
+                    "longPress" : false,
+                    "optional" : false
+                  }
+                } ],
+                "condition" : {
+                  "notVisible" : {
+                    "textRegex" : "Start Recording|All files",
+                    "optional" : false
+                  }
+                },
+                "optional" : false
+              }
+            } ],
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "All files|Start Recording",
+                "optional" : false
+              }
+            },
+            "timeout" : "20000",
+            "label" : "确认已在首页",
+            "optional" : false
+          }
+        }, {
+          "tapOnElement" : {
+            "selector" : {
+              "textRegex" : "团队周会.*",
+              "below" : {
+                "textRegex" : "All files",
+                "optional" : false
+              },
+              "optional" : false
+            },
+            "retryIfNoChange" : false,
+            "waitUntilVisible" : false,
+            "longPress" : false,
+            "label" : "重新打开团队周会文件",
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "Summary|Transcript",
+                "optional" : false
+              }
+            },
+            "timeout" : "60000",
+            "label" : "确认已进入详情",
+            "optional" : false
+          }
+        } ],
+        "condition" : {
+          "notVisible" : {
+            "textRegex" : "Summary|Transcript",
+            "optional" : false
+          }
+        },
+        "label" : "若落在首页则重新进入团队周会详情",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Summary|Transcript",
+          "optional" : false
+        }
+      },
+      "label" : "确认已在 Clipto 详情页",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002375551,
+    "duration" : 208,
+    "sequenceNumber" : 11,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Summary|Transcript",
+            "optional" : false
+          }
+        },
+        "label" : "确认已在 Clipto 详情页",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "tapOnElement" : {
+          "selector" : {
+            "textRegex" : "Transcript",
+            "optional" : false
+          },
+          "retryIfNoChange" : false,
+          "waitUntilVisible" : false,
+          "longPress" : false,
+          "label" : "切到 Transcript 以显示 Continue in",
+          "optional" : false
+        }
+      } ],
+      "condition" : {
+        "notVisible" : {
+          "textRegex" : "Continue in",
+          "optional" : false
+        }
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "SKIPPED",
+    "timestamp" : 1798002375760,
+    "duration" : 7140,
+    "sequenceNumber" : 12,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "tapOnElement" : {
+            "selector" : {
+              "textRegex" : "Transcript",
+              "optional" : false
+            },
+            "retryIfNoChange" : false,
+            "waitUntilVisible" : false,
+            "longPress" : false,
+            "label" : "切到 Transcript 以显示 Continue in",
+            "optional" : false
+          }
+        } ],
+        "condition" : {
+          "notVisible" : {
+            "textRegex" : "Continue in",
+            "optional" : false
+          }
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Continue in",
+          "optional" : false
+        }
+      },
+      "timeout" : "15000",
+      "label" : "确认 Continue in 可见",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002382900,
+    "duration" : 159,
+    "sequenceNumber" : 13,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Continue in",
+            "optional" : false
+          }
+        },
+        "timeout" : "15000",
+        "label" : "确认 Continue in 可见",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "tapOnElement" : {
+      "selector" : {
+        "textRegex" : "Continue in",
+        "optional" : false
+      },
+      "retryIfNoChange" : false,
+      "waitUntilVisible" : false,
+      "longPress" : false,
+      "label" : "再次点击 Continue in",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002383060,
+    "duration" : 2544,
+    "sequenceNumber" : 14,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "tapOnElement" : {
+        "selector" : {
+          "textRegex" : "Continue in",
+          "optional" : false
+        },
+        "retryIfNoChange" : false,
+        "waitUntilVisible" : false,
+        "longPress" : false,
+        "label" : "再次点击 Continue in",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Claude",
+          "optional" : false
+        }
+      },
+      "timeout" : "10000",
+      "label" : "确认弹窗再次出现",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002385604,
+    "duration" : 126,
+    "sequenceNumber" : 15,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Claude",
+            "optional" : false
+          }
+        },
+        "timeout" : "10000",
+        "label" : "确认弹窗再次出现",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "tapOnElement" : {
+      "selector" : {
+        "textRegex" : "Claude",
+        "optional" : false
+      },
+      "retryIfNoChange" : false,
+      "waitUntilVisible" : false,
+      "longPress" : false,
+      "label" : "点击 Claude",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002385731,
+    "duration" : 3737,
+    "sequenceNumber" : 16,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "tapOnElement" : {
+        "selector" : {
+          "textRegex" : "Claude",
+          "optional" : false
+        },
+        "retryIfNoChange" : false,
+        "waitUntilVisible" : false,
+        "longPress" : false,
+        "label" : "点击 Claude",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "(?si)From the following transcript:.*https://www\\.clipto\\.com.*I want to",
+          "optional" : false
+        }
+      },
+      "timeout" : "30000",
+      "label" : "确认跳转 Claude 且输入框默认文案正确",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002389468,
+    "duration" : 276,
+    "sequenceNumber" : 17,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "(?si)From the following transcript:.*https://www\\.clipto\\.com.*I want to",
+            "optional" : false
+          }
+        },
+        "timeout" : "30000",
+        "label" : "确认跳转 Claude 且输入框默认文案正确",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "takeScreenshotCommand" : {
+      "path" : "Claude 默认文案",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002389744,
+    "duration" : 317,
+    "sequenceNumber" : 18,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "takeScreenshotCommand" : {
+        "path" : "Claude 默认文案",
+        "optional" : false
+      }
+    },
+    "artifacts" : [ {
+      "type" : "TAKE_SCREENSHOT",
+      "path" : "takeScreenshot/Claude 默认文案.png"
+    } ]
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "applyConfigurationCommand" : {
+          "config" : {
+            "appId" : "com.clipto.app"
+          },
+          "optional" : false
+        }
+      }, {
+        "launchAppCommand" : {
+          "appId" : "com.clipto.app",
+          "stopApp" : false,
+          "label" : "拉起 Clipto（不改权限、不 clearState）",
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "Summary|Transcript|All files|Start Recording",
+              "optional" : false
+            }
+          },
+          "timeout" : "20000",
+          "label" : "等待 Clipto 回到前台",
+          "optional" : false
+        }
+      }, {
+        "runFlowCommand" : {
+          "commands" : [ {
+            "runFlowCommand" : {
+              "commands" : [ {
+                "tapOnPointV2Command" : {
+                  "point" : "93%,7%",
+                  "retryIfNoChange" : false,
+                  "longPress" : false,
+                  "label" : "关闭 Follow-ups 全量页",
+                  "optional" : false
+                }
+              } ],
+              "condition" : {
+                "visible" : {
+                  "textRegex" : "To Do.*|Completed follow-ups will appear here",
+                  "optional" : false
+                }
+              },
+              "optional" : false
+            }
+          }, {
+            "repeatCommand" : {
+              "times" : "4",
+              "commands" : [ {
+                "runFlowCommand" : {
+                  "commands" : [ {
+                    "tapOnPointV2Command" : {
+                      "point" : "7%,7%",
+                      "retryIfNoChange" : false,
+                      "longPress" : false,
+                      "optional" : false
+                    }
+                  } ],
+                  "condition" : {
+                    "notVisible" : {
+                      "textRegex" : "Start Recording|All files",
+                      "optional" : false
+                    }
+                  },
+                  "optional" : false
+                }
+              } ],
+              "optional" : false
+            }
+          }, {
+            "assertConditionCommand" : {
+              "condition" : {
+                "visible" : {
+                  "textRegex" : "All files|Start Recording",
+                  "optional" : false
+                }
+              },
+              "timeout" : "20000",
+              "label" : "确认已在首页",
+              "optional" : false
+            }
+          }, {
+            "tapOnElement" : {
+              "selector" : {
+                "textRegex" : "团队周会.*",
+                "below" : {
+                  "textRegex" : "All files",
+                  "optional" : false
+                },
+                "optional" : false
+              },
+              "retryIfNoChange" : false,
+              "waitUntilVisible" : false,
+              "longPress" : false,
+              "label" : "重新打开团队周会文件",
+              "optional" : false
+            }
+          }, {
+            "assertConditionCommand" : {
+              "condition" : {
+                "visible" : {
+                  "textRegex" : "Summary|Transcript",
+                  "optional" : false
+                }
+              },
+              "timeout" : "60000",
+              "label" : "确认已进入详情",
+              "optional" : false
+            }
+          } ],
+          "condition" : {
+            "notVisible" : {
+              "textRegex" : "Summary|Transcript",
+              "optional" : false
+            }
+          },
+          "label" : "若落在首页则重新进入团队周会详情",
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "Summary|Transcript",
+              "optional" : false
+            }
+          },
+          "label" : "确认已在 Clipto 详情页",
+          "optional" : false
+        }
+      } ],
+      "sourceDescription" : "_return_clipto_detail.yaml",
+      "config" : {
+        "appId" : "com.clipto.app"
+      },
+      "label" : "再次返回 Clipto",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002390062,
+    "duration" : 18866,
+    "sequenceNumber" : 19,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "applyConfigurationCommand" : {
+            "config" : {
+              "appId" : "com.clipto.app"
+            },
+            "optional" : false
+          }
+        }, {
+          "launchAppCommand" : {
+            "appId" : "com.clipto.app",
+            "stopApp" : false,
+            "label" : "拉起 Clipto（不改权限、不 clearState）",
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "Summary|Transcript|All files|Start Recording",
+                "optional" : false
+              }
+            },
+            "timeout" : "20000",
+            "label" : "等待 Clipto 回到前台",
+            "optional" : false
+          }
+        }, {
+          "runFlowCommand" : {
+            "commands" : [ {
+              "runFlowCommand" : {
+                "commands" : [ {
+                  "tapOnPointV2Command" : {
+                    "point" : "93%,7%",
+                    "retryIfNoChange" : false,
+                    "longPress" : false,
+                    "label" : "关闭 Follow-ups 全量页",
+                    "optional" : false
+                  }
+                } ],
+                "condition" : {
+                  "visible" : {
+                    "textRegex" : "To Do.*|Completed follow-ups will appear here",
+                    "optional" : false
+                  }
+                },
+                "optional" : false
+              }
+            }, {
+              "repeatCommand" : {
+                "times" : "4",
+                "commands" : [ {
+                  "runFlowCommand" : {
+                    "commands" : [ {
+                      "tapOnPointV2Command" : {
+                        "point" : "7%,7%",
+                        "retryIfNoChange" : false,
+                        "longPress" : false,
+                        "optional" : false
+                      }
+                    } ],
+                    "condition" : {
+                      "notVisible" : {
+                        "textRegex" : "Start Recording|All files",
+                        "optional" : false
+                      }
+                    },
+                    "optional" : false
+                  }
+                } ],
+                "optional" : false
+              }
+            }, {
+              "assertConditionCommand" : {
+                "condition" : {
+                  "visible" : {
+                    "textRegex" : "All files|Start Recording",
+                    "optional" : false
+                  }
+                },
+                "timeout" : "20000",
+                "label" : "确认已在首页",
+                "optional" : false
+              }
+            }, {
+              "tapOnElement" : {
+                "selector" : {
+                  "textRegex" : "团队周会.*",
+                  "below" : {
+                    "textRegex" : "All files",
+                    "optional" : false
+                  },
+                  "optional" : false
+                },
+                "retryIfNoChange" : false,
+                "waitUntilVisible" : false,
+                "longPress" : false,
+                "label" : "重新打开团队周会文件",
+                "optional" : false
+              }
+            }, {
+              "assertConditionCommand" : {
+                "condition" : {
+                  "visible" : {
+                    "textRegex" : "Summary|Transcript",
+                    "optional" : false
+                  }
+                },
+                "timeout" : "60000",
+                "label" : "确认已进入详情",
+                "optional" : false
+              }
+            } ],
+            "condition" : {
+              "notVisible" : {
+                "textRegex" : "Summary|Transcript",
+                "optional" : false
+              }
+            },
+            "label" : "若落在首页则重新进入团队周会详情",
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "Summary|Transcript",
+                "optional" : false
+              }
+            },
+            "label" : "确认已在 Clipto 详情页",
+            "optional" : false
+          }
+        } ],
+        "sourceDescription" : "_return_clipto_detail.yaml",
+        "config" : {
+          "appId" : "com.clipto.app"
+        },
+        "label" : "再次返回 Clipto",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "applyConfigurationCommand" : {
+      "config" : {
+        "appId" : "com.clipto.app"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002390063,
+    "duration" : 0,
+    "sequenceNumber" : 20,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "applyConfigurationCommand" : {
+        "config" : {
+          "appId" : "com.clipto.app"
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "launchAppCommand" : {
+      "appId" : "com.clipto.app",
+      "stopApp" : false,
+      "label" : "拉起 Clipto（不改权限、不 clearState）",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002390063,
+    "duration" : 11638,
+    "sequenceNumber" : 21,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "launchAppCommand" : {
+        "appId" : "com.clipto.app",
+        "stopApp" : false,
+        "label" : "拉起 Clipto（不改权限、不 clearState）",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Summary|Transcript|All files|Start Recording",
+          "optional" : false
+        }
+      },
+      "timeout" : "20000",
+      "label" : "等待 Clipto 回到前台",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002401702,
+    "duration" : 771,
+    "sequenceNumber" : 22,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Summary|Transcript|All files|Start Recording",
+            "optional" : false
+          }
+        },
+        "timeout" : "20000",
+        "label" : "等待 Clipto 回到前台",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "runFlowCommand" : {
+          "commands" : [ {
+            "tapOnPointV2Command" : {
+              "point" : "93%,7%",
+              "retryIfNoChange" : false,
+              "longPress" : false,
+              "label" : "关闭 Follow-ups 全量页",
+              "optional" : false
+            }
+          } ],
+          "condition" : {
+            "visible" : {
+              "textRegex" : "To Do.*|Completed follow-ups will appear here",
+              "optional" : false
+            }
+          },
+          "optional" : false
+        }
+      }, {
+        "repeatCommand" : {
+          "times" : "4",
+          "commands" : [ {
+            "runFlowCommand" : {
+              "commands" : [ {
+                "tapOnPointV2Command" : {
+                  "point" : "7%,7%",
+                  "retryIfNoChange" : false,
+                  "longPress" : false,
+                  "optional" : false
+                }
+              } ],
+              "condition" : {
+                "notVisible" : {
+                  "textRegex" : "Start Recording|All files",
+                  "optional" : false
+                }
+              },
+              "optional" : false
+            }
+          } ],
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "All files|Start Recording",
+              "optional" : false
+            }
+          },
+          "timeout" : "20000",
+          "label" : "确认已在首页",
+          "optional" : false
+        }
+      }, {
+        "tapOnElement" : {
+          "selector" : {
+            "textRegex" : "团队周会.*",
+            "below" : {
+              "textRegex" : "All files",
+              "optional" : false
+            },
+            "optional" : false
+          },
+          "retryIfNoChange" : false,
+          "waitUntilVisible" : false,
+          "longPress" : false,
+          "label" : "重新打开团队周会文件",
+          "optional" : false
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "visible" : {
+              "textRegex" : "Summary|Transcript",
+              "optional" : false
+            }
+          },
+          "timeout" : "60000",
+          "label" : "确认已进入详情",
+          "optional" : false
+        }
+      } ],
+      "condition" : {
+        "notVisible" : {
+          "textRegex" : "Summary|Transcript",
+          "optional" : false
+        }
+      },
+      "label" : "若落在首页则重新进入团队周会详情",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "SKIPPED",
+    "timestamp" : 1798002402474,
+    "duration" : 6305,
+    "sequenceNumber" : 23,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "runFlowCommand" : {
+            "commands" : [ {
+              "tapOnPointV2Command" : {
+                "point" : "93%,7%",
+                "retryIfNoChange" : false,
+                "longPress" : false,
+                "label" : "关闭 Follow-ups 全量页",
+                "optional" : false
+              }
+            } ],
+            "condition" : {
+              "visible" : {
+                "textRegex" : "To Do.*|Completed follow-ups will appear here",
+                "optional" : false
+              }
+            },
+            "optional" : false
+          }
+        }, {
+          "repeatCommand" : {
+            "times" : "4",
+            "commands" : [ {
+              "runFlowCommand" : {
+                "commands" : [ {
+                  "tapOnPointV2Command" : {
+                    "point" : "7%,7%",
+                    "retryIfNoChange" : false,
+                    "longPress" : false,
+                    "optional" : false
+                  }
+                } ],
+                "condition" : {
+                  "notVisible" : {
+                    "textRegex" : "Start Recording|All files",
+                    "optional" : false
+                  }
+                },
+                "optional" : false
+              }
+            } ],
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "All files|Start Recording",
+                "optional" : false
+              }
+            },
+            "timeout" : "20000",
+            "label" : "确认已在首页",
+            "optional" : false
+          }
+        }, {
+          "tapOnElement" : {
+            "selector" : {
+              "textRegex" : "团队周会.*",
+              "below" : {
+                "textRegex" : "All files",
+                "optional" : false
+              },
+              "optional" : false
+            },
+            "retryIfNoChange" : false,
+            "waitUntilVisible" : false,
+            "longPress" : false,
+            "label" : "重新打开团队周会文件",
+            "optional" : false
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "visible" : {
+                "textRegex" : "Summary|Transcript",
+                "optional" : false
+              }
+            },
+            "timeout" : "60000",
+            "label" : "确认已进入详情",
+            "optional" : false
+          }
+        } ],
+        "condition" : {
+          "notVisible" : {
+            "textRegex" : "Summary|Transcript",
+            "optional" : false
+          }
+        },
+        "label" : "若落在首页则重新进入团队周会详情",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Summary|Transcript",
+          "optional" : false
+        }
+      },
+      "label" : "确认已在 Clipto 详情页",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002408779,
+    "duration" : 148,
+    "sequenceNumber" : 24,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Summary|Transcript",
+            "optional" : false
+          }
+        },
+        "label" : "确认已在 Clipto 详情页",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "tapOnElement" : {
+          "selector" : {
+            "textRegex" : "Transcript",
+            "optional" : false
+          },
+          "retryIfNoChange" : false,
+          "waitUntilVisible" : false,
+          "longPress" : false,
+          "label" : "再次切到 Transcript",
+          "optional" : false
+        }
+      } ],
+      "condition" : {
+        "notVisible" : {
+          "textRegex" : "Continue in",
+          "optional" : false
+        }
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "SKIPPED",
+    "timestamp" : 1798002408928,
+    "duration" : 7004,
+    "sequenceNumber" : 25,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "tapOnElement" : {
+            "selector" : {
+              "textRegex" : "Transcript",
+              "optional" : false
+            },
+            "retryIfNoChange" : false,
+            "waitUntilVisible" : false,
+            "longPress" : false,
+            "label" : "再次切到 Transcript",
+            "optional" : false
+          }
+        } ],
+        "condition" : {
+          "notVisible" : {
+            "textRegex" : "Continue in",
+            "optional" : false
+          }
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Continue in",
+          "optional" : false
+        }
+      },
+      "timeout" : "15000",
+      "label" : "确认 Continue in 再次可见",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002415932,
+    "duration" : 122,
+    "sequenceNumber" : 26,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Continue in",
+            "optional" : false
+          }
+        },
+        "timeout" : "15000",
+        "label" : "确认 Continue in 再次可见",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "tapOnElement" : {
+      "selector" : {
+        "textRegex" : "Continue in",
+        "optional" : false
+      },
+      "retryIfNoChange" : false,
+      "waitUntilVisible" : false,
+      "longPress" : false,
+      "label" : "第三次点击 Continue in",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002416056,
+    "duration" : 2590,
+    "sequenceNumber" : 27,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "tapOnElement" : {
+        "selector" : {
+          "textRegex" : "Continue in",
+          "optional" : false
+        },
+        "retryIfNoChange" : false,
+        "waitUntilVisible" : false,
+        "longPress" : false,
+        "label" : "第三次点击 Continue in",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Gemini",
+          "optional" : false
+        }
+      },
+      "timeout" : "10000",
+      "label" : "确认弹窗出现 Gemini",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002418646,
+    "duration" : 115,
+    "sequenceNumber" : 28,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Gemini",
+            "optional" : false
+          }
+        },
+        "timeout" : "10000",
+        "label" : "确认弹窗出现 Gemini",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "tapOnElement" : {
+      "selector" : {
+        "textRegex" : "Gemini",
+        "optional" : false
+      },
+      "retryIfNoChange" : false,
+      "waitUntilVisible" : false,
+      "longPress" : false,
+      "label" : "点击 Gemini",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002418762,
+    "duration" : 3935,
+    "sequenceNumber" : 29,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "tapOnElement" : {
+        "selector" : {
+          "textRegex" : "Gemini",
+          "optional" : false
+        },
+        "retryIfNoChange" : false,
+        "waitUntilVisible" : false,
+        "longPress" : false,
+        "label" : "点击 Gemini",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : ".*Gemini.*",
+          "optional" : false
+        }
+      },
+      "timeout" : "30000",
+      "label" : "确认已跳转至 Gemini",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002422697,
+    "duration" : 166,
+    "sequenceNumber" : 30,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : ".*Gemini.*",
+            "optional" : false
+          }
+        },
+        "timeout" : "30000",
+        "label" : "确认已跳转至 Gemini",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "takeScreenshotCommand" : {
+      "path" : "Gemini 已打开",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002422864,
+    "duration" : 566,
+    "sequenceNumber" : 31,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "takeScreenshotCommand" : {
+        "path" : "Gemini 已打开",
+        "optional" : false
+      }
+    },
+    "artifacts" : [ {
+      "type" : "TAKE_SCREENSHOT",
+      "path" : "takeScreenshot/Gemini 已打开.png"
+    } ]
+  }
+}, {
+  "command" : {
+    "runFlowCommand" : {
+      "commands" : [ {
+        "runScriptCommand" : {
+          "script" : "// 删除本脚本校验阶段累计的全部下载文件（仅限手机 Download/ 目录）。\nvar bag = String(output.downloadPaths || '').trim();\nvar paths = bag.split('|').map(function (p) { return p.trim(); }).filter(Boolean);\nif (paths.length === 0) {\n  output.downloadDeletedCount = 0;\n  output.downloadDeleteOk = true;\n  console.log('no download paths to delete');\n} else {\n  console.log('deleting download count=' + paths.length);\n  console.log('downloadPaths=' + paths.join('|'));\n  var response = http.get(\n    'http://127.0.0.1:8767/delete?paths=' + encodeURIComponent(paths.join('|'))\n  );\n  var payload = {};\n  try {\n    payload = JSON.parse(response.body);\n  } catch (e) {\n    throw new Error('删除下载文件服务无响应: ' + response.body);\n  }\n  output.downloadDeletedCount = Number(payload.deleted || 0);\n  output.downloadDeleteOk = !!(response.ok && payload.ok);\n  console.log('deleted=' + output.downloadDeletedCount + ' ok=' + output.downloadDeleteOk);\n  if (!output.downloadDeleteOk) {\n    throw new Error('部分下载文件删除失败: ' + response.body);\n  }\n  // 清空累计，避免重复删。\n  output.downloadPaths = '|';\n}\n",
+          "sourceDescription" : "delete_download_files.js",
+          "label" : "按累计路径从手机删除本脚本下载文件",
+          "optional" : false,
+          "scriptDir" : "/Users/zhaoshuang/Downloads/autotest/.maestro"
+        }
+      }, {
+        "assertConditionCommand" : {
+          "condition" : {
+            "scriptCondition" : "${output.downloadDeleteOk == true}"
+          },
+          "label" : "确认本脚本下载文件已全部删除",
+          "optional" : false
+        }
+      }, {
+        "evalScriptCommand" : {
+          "scriptString" : "${console.log('downloadDeletedCount=' + output.downloadDeletedCount)}",
+          "optional" : false
+        }
+      }, {
+        "takeScreenshotCommand" : {
+          "path" : "下载文件清理完成",
+          "optional" : false
+        }
+      } ],
+      "label" : "清理本脚本产生的全部下载文件",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002423430,
+    "duration" : 908,
+    "sequenceNumber" : 32,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "runFlowCommand" : {
+        "commands" : [ {
+          "runScriptCommand" : {
+            "script" : "// 删除本脚本校验阶段累计的全部下载文件（仅限手机 Download/ 目录）。\nvar bag = String(output.downloadPaths || '').trim();\nvar paths = bag.split('|').map(function (p) { return p.trim(); }).filter(Boolean);\nif (paths.length === 0) {\n  output.downloadDeletedCount = 0;\n  output.downloadDeleteOk = true;\n  console.log('no download paths to delete');\n} else {\n  console.log('deleting download count=' + paths.length);\n  console.log('downloadPaths=' + paths.join('|'));\n  var response = http.get(\n    'http://127.0.0.1:8767/delete?paths=' + encodeURIComponent(paths.join('|'))\n  );\n  var payload = {};\n  try {\n    payload = JSON.parse(response.body);\n  } catch (e) {\n    throw new Error('删除下载文件服务无响应: ' + response.body);\n  }\n  output.downloadDeletedCount = Number(payload.deleted || 0);\n  output.downloadDeleteOk = !!(response.ok && payload.ok);\n  console.log('deleted=' + output.downloadDeletedCount + ' ok=' + output.downloadDeleteOk);\n  if (!output.downloadDeleteOk) {\n    throw new Error('部分下载文件删除失败: ' + response.body);\n  }\n  // 清空累计，避免重复删。\n  output.downloadPaths = '|';\n}\n",
+            "sourceDescription" : "delete_download_files.js",
+            "label" : "按累计路径从手机删除本脚本下载文件",
+            "optional" : false,
+            "scriptDir" : "/Users/zhaoshuang/Downloads/autotest/.maestro"
+          }
+        }, {
+          "assertConditionCommand" : {
+            "condition" : {
+              "scriptCondition" : "${output.downloadDeleteOk == true}"
+            },
+            "label" : "确认本脚本下载文件已全部删除",
+            "optional" : false
+          }
+        }, {
+          "evalScriptCommand" : {
+            "scriptString" : "${console.log('downloadDeletedCount=' + output.downloadDeletedCount)}",
+            "optional" : false
+          }
+        }, {
+          "takeScreenshotCommand" : {
+            "path" : "下载文件清理完成",
+            "optional" : false
+          }
+        } ],
+        "label" : "清理本脚本产生的全部下载文件",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "runScriptCommand" : {
+      "script" : "// 删除本脚本校验阶段累计的全部下载文件（仅限手机 Download/ 目录）。\nvar bag = String(output.downloadPaths || '').trim();\nvar paths = bag.split('|').map(function (p) { return p.trim(); }).filter(Boolean);\nif (paths.length === 0) {\n  output.downloadDeletedCount = 0;\n  output.downloadDeleteOk = true;\n  console.log('no download paths to delete');\n} else {\n  console.log('deleting download count=' + paths.length);\n  console.log('downloadPaths=' + paths.join('|'));\n  var response = http.get(\n    'http://127.0.0.1:8767/delete?paths=' + encodeURIComponent(paths.join('|'))\n  );\n  var payload = {};\n  try {\n    payload = JSON.parse(response.body);\n  } catch (e) {\n    throw new Error('删除下载文件服务无响应: ' + response.body);\n  }\n  output.downloadDeletedCount = Number(payload.deleted || 0);\n  output.downloadDeleteOk = !!(response.ok && payload.ok);\n  console.log('deleted=' + output.downloadDeletedCount + ' ok=' + output.downloadDeleteOk);\n  if (!output.downloadDeleteOk) {\n    throw new Error('部分下载文件删除失败: ' + response.body);\n  }\n  // 清空累计，避免重复删。\n  output.downloadPaths = '|';\n}\n",
+      "sourceDescription" : "delete_download_files.js",
+      "label" : "按累计路径从手机删除本脚本下载文件",
+      "optional" : false,
+      "scriptDir" : "/Users/zhaoshuang/Downloads/autotest/.maestro"
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002423431,
+    "duration" : 424,
+    "sequenceNumber" : 33,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "runScriptCommand" : {
+        "script" : "// 删除本脚本校验阶段累计的全部下载文件（仅限手机 Download/ 目录）。\nvar bag = String(output.downloadPaths || '').trim();\nvar paths = bag.split('|').map(function (p) { return p.trim(); }).filter(Boolean);\nif (paths.length === 0) {\n  output.downloadDeletedCount = 0;\n  output.downloadDeleteOk = true;\n  console.log('no download paths to delete');\n} else {\n  console.log('deleting download count=' + paths.length);\n  console.log('downloadPaths=' + paths.join('|'));\n  var response = http.get(\n    'http://127.0.0.1:8767/delete?paths=' + encodeURIComponent(paths.join('|'))\n  );\n  var payload = {};\n  try {\n    payload = JSON.parse(response.body);\n  } catch (e) {\n    throw new Error('删除下载文件服务无响应: ' + response.body);\n  }\n  output.downloadDeletedCount = Number(payload.deleted || 0);\n  output.downloadDeleteOk = !!(response.ok && payload.ok);\n  console.log('deleted=' + output.downloadDeletedCount + ' ok=' + output.downloadDeleteOk);\n  if (!output.downloadDeleteOk) {\n    throw new Error('部分下载文件删除失败: ' + response.body);\n  }\n  // 清空累计，避免重复删。\n  output.downloadPaths = '|';\n}\n",
+        "sourceDescription" : "delete_download_files.js",
+        "label" : "按累计路径从手机删除本脚本下载文件",
+        "optional" : false,
+        "scriptDir" : "/Users/zhaoshuang/Downloads/autotest/.maestro"
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "scriptCondition" : "${output.downloadDeleteOk == true}"
+      },
+      "label" : "确认本脚本下载文件已全部删除",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002423855,
+    "duration" : 6,
+    "sequenceNumber" : 34,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "scriptCondition" : "true"
+        },
+        "label" : "确认本脚本下载文件已全部删除",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "evalScriptCommand" : {
+      "scriptString" : "${console.log('downloadDeletedCount=' + output.downloadDeletedCount)}",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002423861,
+    "duration" : 3,
+    "sequenceNumber" : 35,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "evalScriptCommand" : {
+        "scriptString" : "${console.log('downloadDeletedCount=' + output.downloadDeletedCount)}",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "takeScreenshotCommand" : {
+      "path" : "下载文件清理完成",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798002423864,
+    "duration" : 473,
+    "sequenceNumber" : 36,
+    "depth" : 1,
+    "evaluatedCommand" : {
+      "takeScreenshotCommand" : {
+        "path" : "下载文件清理完成",
+        "optional" : false
+      }
+    },
+    "artifacts" : [ {
+      "type" : "TAKE_SCREENSHOT",
+      "path" : "takeScreenshot/下载文件清理完成.png"
+    } ]
+  }
+} ]

@@ -1,0 +1,12 @@
+13:03:45.026 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+13:03:45.027 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+13:03:45.028 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+13:03:45.028 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+13:03:45.028 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Don't allow" is visible RUNNING
+13:03:52.010 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+13:03:52.018 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Don't allow" is visible SKIPPED
+13:03:52.018 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: 确认跳转 ChatGPT 且输入框默认文案正确 RUNNING
+13:04:15.143 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: "(?si)From the following transcript:.*https://www\.clipto\.com.*I want to" is visible
+13:04:15.310 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+13:04:15.312 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+13:04:15.844 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: 确认跳转 ChatGPT 且输入框默认文案正确 FAILED

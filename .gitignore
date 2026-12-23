@@ -1,9 +1,1 @@
-.DS_Store
-.idea/
-reports/
-.maestro/.chrome-mail-profile/
 .maestro/.gmail-password
-.maestro/email-baseline.txt
-.maestro/email-send-at.txt
-.maestro/email-share-send-at.txt
-after-tap-0058.png

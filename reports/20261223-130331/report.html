@@ -1,0 +1,80 @@
+<html>
+  <head>
+    <title>Maestro Test Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="card mb-4">
+      <div class="card-body">
+        <h1 class="mt-5 text-center">Flow Execution Summary</h1>
+<br>Test Result: FAILED<br>Duration: 32.271s<br>Start Time: <time datetime="2026-12-23T13:03:44.675+08:00">Dec 23, 2026, 13:03:44 CST</time><br><br>
+        <div class="card-group mb-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title text-center">Total number of Flows</h5>
+              <h3 class="card-text text-center">1</h3>
+            </div>
+          </div>
+          <div class="card text-white bg-danger">
+            <div class="card-body">
+              <h5 class="card-title text-center">Failed Flows</h5>
+              <h3 class="card-text text-center">1</h3>
+            </div>
+          </div>
+          <div class="card text-white bg-success">
+            <div class="card-body">
+              <h5 class="card-title text-center">Successful Flows</h5>
+              <h3 class="card-text text-center">0</h3>
+            </div>
+          </div>
+        </div>
+        <div class="card border-danger mb-3">
+          <div class="card-body text-danger"><b>Failed Flow</b><br>
+            <p class="card-text">TC001-from-chatgpt<br></p>
+          </div>
+        </div>
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="mb-0"><button class="btn btn-danger" type="button" data-bs-toggle="collapse" data-bs-target="#flow-0-TC001-from-chatgpt" aria-expanded="false" aria-controls="flow-0-TC001-from-chatgpt">TC001-from-chatgpt : ERROR</button></h5>
+          </div>
+          <div class="collapse" id="flow-0-TC001-from-chatgpt">
+            <div class="card-body">
+              <p class="card-text">Status: ERROR<br>Duration: 32.253s<br>Start Time: <time datetime="2026-12-23T13:03:44.69+08:00">Dec 23, 2026, 13:03:44 CST</time><br>File Name: TC001-from-chatgpt<br></p>
+              <p class="card-text text-danger">Assertion is false: &quot;(?si)From the following transcript:.*https://www\.clipto\.com.*I want to&quot; is visible</p>
+              <h6 class="mt-3 mb-3">Test Steps (4)</h6>
+              <div class="step-item mb-2">
+                <div class="step-header d-flex justify-content-between align-items-center"><span>✅ <span class="step-name">1. Define variables</span></span><span class="badge bg-light text-dark">2ms</span></div>
+              </div>
+              <div class="step-item mb-2">
+                <div class="step-header d-flex justify-content-between align-items-center"><span>✅ <span class="step-name">2. Apply configuration</span></span><span class="badge bg-light text-dark">0ms</span></div>
+              </div>
+              <div class="step-item mb-2">
+                <div class="step-header d-flex justify-content-between align-items-center"><span>⏭️ <span class="step-name">3. Run flow when &quot;Don't allow&quot; is visible</span></span><span class="badge bg-light text-dark">7.0s</span></div>
+              </div>
+              <div class="step-item mb-2">
+                <div class="step-header d-flex justify-content-between align-items-center"><span>❌ <span class="step-name">4. 确认跳转 ChatGPT 且输入框默认文案正确</span></span><span class="badge bg-light text-dark">23.1s</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>.step-item {
+    border-left: 3px solid #dee2e6;
+    padding-left: 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.step-header {
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.step-name {
+    font-weight: 500;
+}
+</style>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+    </div>
+  </body>
+</html>

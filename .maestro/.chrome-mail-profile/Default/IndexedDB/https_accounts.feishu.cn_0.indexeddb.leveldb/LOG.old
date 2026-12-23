@@ -1,0 +1,6 @@
+2026/12/01-19:00:03.735 c08f7d7 Creating DB /Users/zhaoshuang/Downloads/autotest/.maestro/.chrome-mail-profile/Default/IndexedDB/https_accounts.feishu.cn_0.indexeddb.leveldb since it was missing.
+2026/12/01-19:00:03.737 c08f7d7 Reusing MANIFEST /Users/zhaoshuang/Downloads/autotest/.maestro/.chrome-mail-profile/Default/IndexedDB/https_accounts.feishu.cn_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/01-19:00:08.916 c08f7dc Level-0 table #5: started
+2026/12/01-19:00:08.919 c08f7dc Level-0 table #5: 1332 bytes OK
+2026/12/01-19:00:08.921 c08f7dc Delete type=0 #3
+2026/12/01-19:00:08.922 c08f7dc Manual compaction at level-0 from (begin) .. (end); will stop at (end)
