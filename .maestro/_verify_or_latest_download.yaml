@@ -1,0 +1,40 @@
+appId: com.clipto.app
+jsEngine: graaljs
+---
+# 依赖上一程 _wait_download_result.yaml。
+# env.EXT：期望后缀，如 .docx / .txt / .srt / .vtt / .pdf / .html / .png / .wav
+- runFlow:
+    when:
+      true: ${output.downloadViaChooser != true}
+    commands:
+      - assertVisible:
+          text: "Saved to.*"
+          label: 确认提示 Saved to 路径
+      - copyTextFrom:
+          text: "Saved to.*"
+          label: 读取 Saved to 路径
+      - runScript:
+          file: verify_download_file.js
+          label: 按路径检查设备上是否真实下载成功
+      - assertTrue:
+          condition: ${output.downloadFileExists == true && Number(output.downloadBytes) > 0}
+          label: 确认下载文件存在且大小大于 0
+      - tapOn:
+          text: "OK"
+          label: 点击 OK 关闭完成弹窗
+      - extendedWaitUntil:
+          notVisible: "Download complete"
+          timeout: 10000
+          label: 确认 Download complete 弹窗已收起
+- runFlow:
+    when:
+      true: ${output.downloadViaChooser == true}
+    commands:
+      - runScript:
+          file: verify_latest_team_download.js
+          env:
+            EXT: ${EXT}
+          label: 系统打开方式下按后缀校验最新下载
+      - assertTrue:
+          condition: ${output.downloadFileExists == true && Number(output.downloadBytes) > 0}
+          label: 确认最新下载文件存在且大小大于 0

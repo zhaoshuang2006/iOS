@@ -1,0 +1,14 @@
+appId: com.clipto.app
+jsEngine: graaljs
+---
+# 读取指定 INDEX 的 @ 下方待办正文，交给 count_followup_todos.js 去重计数。
+- setClipboard: ""
+- copyTextFrom:
+    text: ".{8,}"
+    below:
+      text: "@.*"
+      index: ${INDEX}
+    optional: true
+- runScript:
+    file: count_followup_todos.js
+    label: 记录可见待办

@@ -1,0 +1,18 @@
+appId: com.clipto.app
+---
+# 天气弹窗点「不同意」。无线调试或最近任务按返回。录音权限和相册不关。
+- runFlow:
+    when:
+      visible: "不同意"
+      notVisible: "Start Recording|Upload Files|All Files|All files|Continue|使用应用时|While using the app|视频|合集|Recent|Recents|Videos|Collections|Photo Library"
+    commands:
+      - tapOn:
+          text: "不同意"
+          retryTapIfNoChange: false
+          label: 关闭无关弹窗
+- runFlow:
+    when:
+      visible: "当地天气|无线调试|全部关闭"
+      notVisible: "使用应用时|While using the app|视频|合集|Recent|Recents|Videos|Collections|Photo Library"
+    commands:
+      - pressKey: back

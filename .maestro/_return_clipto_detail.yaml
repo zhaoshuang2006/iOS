@@ -1,0 +1,53 @@
+appId: com.clipto.app
+---
+# 从 ChatGPT/Claude/Gemini 等外部 App 回到 Clipto 详情页。
+# launchApp 会走 MAIN/LAUNCHER，常落到首页而不是离开前的 Summary/Transcript；
+# 因此若未见详情，则从首页重新点开「团队周会」进入详情。
+# 故意不加 permissions: all: unset，避免 revoke 权限导致进程重建、导航被清空。
+- launchApp:
+    appId: com.clipto.app
+    stopApp: false
+    label: 拉起 Clipto（不改权限、不 clearState）
+- extendedWaitUntil:
+    visible: "Summary|Transcript|All files|Start Recording"
+    timeout: 20000
+    label: 等待 Clipto 回到前台
+- runFlow:
+    when:
+      notVisible: "Summary|Transcript"
+    label: 若落在首页则重新进入团队周会详情
+    commands:
+      - runFlow:
+          when:
+            visible: "To Do.*|Completed follow-ups will appear here"
+          commands:
+            - tapOn:
+                point: "93%,7%"
+                retryTapIfNoChange: false
+                label: 关闭 Follow-ups 全量页
+      - repeat:
+          times: 4
+          commands:
+            - runFlow:
+                when:
+                  notVisible: "Start Recording|All files"
+                commands:
+                  - tapOn:
+                      point: "7%,7%"
+                      retryTapIfNoChange: false
+      - extendedWaitUntil:
+          visible: "All files|Start Recording"
+          timeout: 20000
+          label: 确认已在首页
+      - tapOn:
+          text: "团队周会.*"
+          below: "All files"
+          retryTapIfNoChange: false
+          label: 重新打开团队周会文件
+      - extendedWaitUntil:
+          visible: "Summary|Transcript"
+          timeout: 60000
+          label: 确认已进入详情
+- assertVisible:
+    text: "Summary|Transcript"
+    label: 确认已在 Clipto 详情页

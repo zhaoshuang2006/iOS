@@ -1,0 +1,31 @@
+appId: com.clipto.app
+---
+# 语言列表打开时停在 A，Chinese (Simplified) 不在当前屏。
+# 搜索框只有 hint，没有 text。先点搜索框输入 Chinese；仍看不到再向下滑。
+- runFlow:
+    when:
+      visible: "Get more accurate transcripts"
+      notVisible: "Chinese \\(Simplified\\)"
+    commands:
+      - tapOn:
+          text: "Search language"
+          retryTapIfNoChange: false
+      - inputText: "Chinese"
+      - extendedWaitUntil:
+          visible: "Chinese \\(Simplified\\)"
+          timeout: 8000
+          optional: true
+      - runFlow:
+          when:
+            notVisible: "Chinese \\(Simplified\\)"
+          commands:
+            - hideKeyboard
+            - scrollUntilVisible:
+                element:
+                  text: "Chinese \\(Simplified\\)"
+                direction: DOWN
+                timeout: 20000
+- tapOn:
+    text: "Chinese \\(Simplified\\)"
+    retryTapIfNoChange: false
+    label: 点击 Chinese 那一行的圆圈

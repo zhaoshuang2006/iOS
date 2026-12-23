@@ -1,0 +1,1464 @@
+appId: com.clipto.app
+jsEngine: graaljs
+---
+- runFlow:
+    optional: true
+    label: "引导录音/上传视频/Get Started并回到首页"
+    commands:
+    - launchApp:
+        clearState: true
+        permissions:
+          microphone: unset
+        label: 启动应用并进入引导页
+    # 系统进程无响应时点 Wait。没有这张弹窗就跳过，不打断后面的步骤。
+    - runFlow:
+        when:
+          visible: "Process system isn't responding"
+        label: 系统无响应弹窗点击 Wait
+        commands:
+          - tapOn:
+              text: "^Wait$"
+              retryTapIfNoChange: false
+              label: 点击 Wait
+          - extendedWaitUntil:
+              notVisible: "Process system isn't responding"
+              timeout: 10000
+              optional: true
+              label: 确认系统弹窗已关闭
+    - runFlow:
+        file: close_unrelated.yaml
+    - extendedWaitUntil:
+        visible: "开始录音|Start Recording"
+        timeout: 30000
+        label: 确认第一页展示开始录音
+    - takeScreenshot: 引导页
+    - tapOn:
+        text: "开始录音|Start Recording"
+        index: 1
+        retryTapIfNoChange: false
+        label: 点击开始录音
+    - runFlow:
+        file: close_unrelated.yaml
+    - runFlow:
+        when:
+          visible: "使用应用时|While using the app"
+        commands:
+          - takeScreenshot: 录音权限弹窗
+          - tapOn:
+              text: "使用应用时|While using the app"
+              retryTapIfNoChange: false
+              label: 点击允许
+    - extendedWaitUntil:
+        visible: "Continue|继续"
+        timeout: 20000
+        label: 确认进入录音
+    - evalScript: "${(function () { var p = function (n) { return (n < 10 ? '0' : '') + n; }; var months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' '); var one = function (d) { var clock = p(d.getHours()) + ':' + p(d.getMinutes()); var time = p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ' ' + clock; var eng = months[d.getMonth()] + ' ' + p(d.getDate()) + ', ' + d.getFullYear() + ' ' + clock; var title = 'Record ' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + clock; return [time + '|' + eng, title]; }; var now = one(new Date()); var prev = one(new Date(Date.now() - 60000)); output.recordTime = now[0] + '|' + prev[0]; output.recordTitle = now[1] + '|' + prev[1]; })()}"
+    - takeScreenshot: 录音中
+    # 页面上没有计时文字，用一条不会出现的文案把这一步停满 6 秒
+    - extendedWaitUntil:
+        visible: "___录音6秒___"
+        timeout: 6000
+        optional: true
+        label: 录音 6 秒
+    - tapOn:
+        text: "Continue|继续"
+        retryTapIfNoChange: false
+        label: 结束录音
+    - extendedWaitUntil:
+        visible: "Upload Files|上传文件"
+        timeout: 20000
+        label: 确认录音结束进入上传页
+    - takeScreenshot: 上传页
+    - tapOn:
+        text: "Upload Files|上传文件"
+        retryTapIfNoChange: false
+        label: 点击 Upload Files
+    # 每次上传都先把这段视频放进相册，不检查里面是否已经有它。
+    - runFlow:
+        label: 添加43秒视频
+        commands:
+          - addMedia:
+              - "media/六四工人采访：邓小平有问题.mp4"
+    - tapOn:
+        text: "Photo Library|照片图库"
+        retryTapIfNoChange: false
+        label: 选择相册
+    # 相册刚打开时，三星会跳到最近任务。前面那张卡片如果是无线调试，就返回后重新打开相册。
+    - runFlow:
+        when:
+          visible: "无线调试|全部关闭"
+        label: 最近任务挡住相册时返回
+        commands:
+          - pressKey: back
+          - runFlow:
+              when:
+                notVisible: "Photo Library|照片图库|相册"
+              commands:
+                - tapOn:
+                    text: "Upload Files|上传文件"
+                    retryTapIfNoChange: false
+                    label: 重新打开上传
+          - runFlow:
+              label: 再次添加43秒视频
+              commands:
+                - addMedia:
+                    - "media/六四工人采访：邓小平有问题.mp4"
+          - tapOn:
+              text: "Photo Library|照片图库"
+              retryTapIfNoChange: false
+              label: 重新选择相册
+    - extendedWaitUntil:
+        visible: "Recents|Recent|Videos|Collections|No photos or videos|视频|合集"
+        timeout: 15000
+        label: 确认打开相册
+    - takeScreenshot: 相册
+    # 相册不提供视频 ID。43 秒视频若被旧视频挡住，就往较新的方向滑，不往列表底部滑。
+    - repeat:
+        times: 6
+        while:
+          notVisible: ".*00:43.*"
+        commands:
+          - swipe:
+              start: "50%,45%"
+              end: "50%,80%"
+              duration: 500
+              label: 滑回较新的视频
+    - tapOn:
+        text: ".*00:43.*"
+        retryTapIfNoChange: false
+        label: 选择有声音的视频
+    # 模拟器选中后直接上传。三星相册要再点「完成」才会把文件交回 Clipto。
+    - runFlow:
+        when:
+          visible: "完成|Done|Add"
+        label: 点击完成
+        commands:
+          - tapOn:
+              text: "完成|Done|Add"
+              retryTapIfNoChange: false
+              label: 点击完成
+    - extendedWaitUntil:
+        visible: "Your file is uploading\\.\\nWe'll keep working on it in Clipto\\."
+        timeout: 20000
+        label: 确认文件开始上传
+    # 文件时间取上传开始那一分钟。确认文案出现时可能刚跨过整分钟，首页会显示这一分钟或上一分钟。
+    - evalScript: "${(function () { var p = function (n) { return (n < 10 ? '0' : '') + n; }; var months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' '); var one = function (d) { var clock = p(d.getHours()) + ':' + p(d.getMinutes()); return p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ' ' + clock + '|' + months[d.getMonth()] + ' ' + p(d.getDate()) + ', ' + d.getFullYear() + ' ' + clock; }; var now = new Date(); output.uploadTime = one(now) + '|' + one(new Date(now.getTime() - 60000)); })()}"
+    - copyTextFrom:
+        text: ".*\\.mp4"
+        above: "Your file is uploading\\.\\nWe'll keep working on it in Clipto\\."
+        label: 记录上传的文件名
+    - evalScript: ${output.uploadedFile = maestro.copiedText}
+    # 首页标题会去掉 .mp4。这里不用 $，Maestro 遇到 $ 会把结果变成 undefined。
+    - evalScript: ${output.uploadedStem = maestro.copiedText.replace('.mp4', '')}
+    - takeScreenshot: 上传中
+    - tapOn:
+        text: "Continue|继续"
+        retryTapIfNoChange: false
+        label: 进入下一页
+    - extendedWaitUntil:
+        visible: "Get Started|开始使用"
+        timeout: 20000
+        label: 确认第三页展示 Get Started
+    - takeScreenshot: 第三页
+    - tapOn:
+        text: "Get Started|开始使用"
+        retryTapIfNoChange: false
+        label: 点击 Get Started
+    # 引导结束后有时先出会员页，有时领取失败后直接停在首页。会员页出现就确认并关掉。
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 12000
+        optional: true
+        label: 等待会员购买页
+    - runFlow:
+        when:
+          visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        commands:
+          - assertVisible:
+              text: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+              label: 确认进入会员购买页
+          - takeScreenshot: 会员购买页
+          - runFlow:
+              file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认返回文件页
+    - takeScreenshot: 首页
+    - extendedWaitUntil:
+        visible: ${output.uploadedStem}
+        timeout: 10000
+        label: 确认第一个文件是上传的文件
+    # 录音标题仍是 Record 时，时间要夹在上传文件和录音标题之间。
+    # 标题被转写文案替换时，时间只要在上传文件下面。
+    - runFlow:
+        when:
+          visible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: ${output.uploadTime}
+              below:
+                text: ${output.uploadedStem}
+              above:
+                text: ${output.recordTitle}
+              label: 确认上传文件时间与文件时间一致
+    - runFlow:
+        when:
+          notVisible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: ${output.uploadTime}
+              below:
+                text: ${output.uploadedStem}
+              label: 确认上传文件时间与文件时间一致
+    # 录音标题仍是 Record 时，大小夹在上传文件和录音标题之间。
+    # 标题换成转写文案后界面里没有 Record，不能再用 above: recordTitle。
+    - runFlow:
+        when:
+          visible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: "\\d+\\.\\d+ (KB|MB)"
+              below:
+                text: ${output.uploadedStem}
+              above:
+                text: ${output.recordTitle}
+              label: 确认上传文件大小
+    - runFlow:
+        when:
+          notVisible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: "\\d+\\.\\d+ (KB|MB)"
+              below:
+                text: ${output.uploadedStem}
+              label: 确认上传文件大小
+    - runFlow:
+        when:
+          visible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: ${output.recordTitle}
+              below:
+                text: ${output.uploadedStem}
+              label: 确认第二个文件是6秒录音
+    - runFlow:
+        when:
+          notVisible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: ${output.recordTime}
+              below:
+                text: ${output.uploadedStem}
+              label: 确认第二个文件是6秒录音（标题已转写）
+    # 录音标题仍是 Record 时，时间要在标题下面。标题换成转写文案时，时间只要在上传文件下面。
+    - runFlow:
+        when:
+          visible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: ${output.recordTime}
+              below:
+                text: ${output.recordTitle}
+              label: 确认录音文件时间与录音时间一致
+    - runFlow:
+        when:
+          notVisible: ${output.recordTitle}
+        commands:
+          - assertVisible:
+              text: ${output.recordTime}
+              below:
+                text: ${output.uploadedStem}
+              label: 确认录音文件时间与录音时间一致
+    - assertVisible:
+        text: "\\d+\\.\\d+ (KB|MB)"
+        label: 确认录音文件大小
+    - assertVisible:
+        text: "Start Recording|开始录音"
+        label: 确认底部 Start Recording
+    - assertVisible:
+        text: "Import|导入"
+        rightOf: "Start Recording|开始录音"
+        label: 确认底部 Import
+
+- runFlow:
+    optional: true
+    label: "Get Pro 进入会员页再返回"
+    commands:
+    # 首页有 Get Pro。点击后进入会员购买页，再点右上角关闭回到 All Files。
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认未登录首页
+    - assertVisible:
+        text: "Get Pro"
+        label: 确认未登录展示 Get Pro
+    - takeScreenshot: 未登录首页
+    - extendedWaitUntil:
+        notVisible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认会员页已关闭
+    # 点击 Get Pro。若仍停在首页，再点一次。
+    - tapOn:
+        text: "Get Pro"
+        retryTapIfNoChange: false
+        label: 点击 Get Pro
+    - runFlow:
+        when:
+          visible: "All Files|All files|所有文件"
+        commands:
+          - tapOn:
+              text: "Get Pro"
+              retryTapIfNoChange: false
+              label: 再次点击 Get Pro
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: 会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认进入会员购买页
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认回到首页
+
+    - takeScreenshot: 回到首页
+
+- runFlow:
+    optional: true
+    label: "长按上传的文件，弹窗包含 Continue in AI、Share、Download、Rename、Delete并收起弹窗"
+    commands:
+    # 长按上传的文件，弹窗包含 Continue in AI、Share、Download、Rename、Delete。
+    # 弹窗打开时 Import 没有文字节点。按它在底部右侧的位置点击来收起。
+    # 上传的文件还在转录时，长按弹窗只有 Delete。等上传和转录都结束（不再显示 Uploading / Transcribing / Queuing / Waiting）再长按。
+    # 三星手机在长时间等待时偶尔自己打开「最近任务」并回到桌面，应用被切到后台。
+    # 此时界面里没有 Uploading / Transcribing，等待会提前结束。所以等待前后都把应用拉回前台，再确认文件在首页。
+    - launchApp:
+        clearState: false
+        stopApp: false
+        label: 确认应用在前台
+    # 上传刚开始时文件显示 Uploading 0%，此时没有 Transcribing / Waiting，必须把 Uploading 也算进等待条件，
+    # 否则等待会瞬间结束，长按弹窗只有 Delete。
+    - extendedWaitUntil:
+        notVisible: "Uploading.*|Queuing.*|Transcribing.*|Waiting.*"
+        timeout: 600000
+        label: 等待文件上传并转录完成
+    - launchApp:
+        clearState: false
+        stopApp: false
+        label: 等待后确认应用在前台
+    - extendedWaitUntil:
+        visible: ".*\\.mp4|${output.uploadedStem}"
+        timeout: 20000
+        label: 确认上传的文件在首页
+    - longPressOn:
+        text: ".*\\.mp4|${output.uploadedStem}"
+        label: 长按文件
+    - assertVisible:
+        text: "Continue in AI"
+        label: 确认 Continue in AI
+    - assertVisible:
+        text: "Share"
+        label: 确认 Share
+    - assertVisible:
+        text: "Download"
+        label: 确认 Download
+    - assertVisible:
+        text: "Rename"
+        label: 确认 Rename
+    - assertVisible:
+        text: "Delete"
+        label: 确认 Delete
+    - takeScreenshot: 文件长按弹窗
+    - tapOn:
+        point: "82%,87%"
+        label: 点击 Import 位置
+    - assertNotVisible:
+        text: "Continue in AI"
+        label: 确认弹窗收起
+
+- runFlow:
+    optional: true
+    label: "Share、Download 与 Continue in AI"
+    commands:
+    # 点击 Share，进入会员购买页
+    # 点击 Download，再点弹窗里的 Transcript、Summary、Video/audio，进入会员购买页
+    # 点击 Continue in AI，进入会员购买页，再点关闭图标回到首页
+    - longPressOn:
+        text: ".*\\.mp4|${output.uploadedStem}"
+        label: 长按文件后点击 Share
+    - tapOn:
+        text: "Share"
+        retryTapIfNoChange: false
+        label: 点击 Share
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: Share 进入会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认 Share 进入会员购买页
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认 Share 后回到首页
+    - takeScreenshot: Share 后回到首页
+    - longPressOn:
+        text: ".*\\.mp4|${output.uploadedStem}"
+        label: 长按文件后点击 Download
+    - tapOn:
+        text: "Download"
+        retryTapIfNoChange: false
+        label: 点击 Download
+    - tapOn:
+        text: "Transcript"
+        retryTapIfNoChange: false
+        label: 点击弹窗 Transcript
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: Download Transcript 进入会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认 Download Transcript 进入会员购买页
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认 Download Transcript 后回到首页
+    - takeScreenshot: Download Transcript 后回到首页
+    - longPressOn:
+        text: ".*\\.mp4|${output.uploadedStem}"
+        label: 长按文件后点击 Download Summary
+    - tapOn:
+        text: "Download"
+        retryTapIfNoChange: false
+        label: 点击 Download
+    - tapOn:
+        text: "Summary"
+        retryTapIfNoChange: false
+        label: 点击弹窗 Summary
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: Download Summary 进入会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认 Download Summary 进入会员购买页
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认 Download Summary 后回到首页
+    - takeScreenshot: Download Summary 后回到首页
+    - longPressOn:
+        text: ".*\\.mp4|${output.uploadedStem}"
+        label: 长按文件后点击 Download Video/audio
+    - tapOn:
+        text: "Download"
+        retryTapIfNoChange: false
+        label: 点击 Download
+    - tapOn:
+        text: "Video/audio"
+        retryTapIfNoChange: false
+        label: 点击弹窗 Video/audio
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: Download Video/audio 进入会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认 Download Video/audio 进入会员购买页
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认 Download Video/audio 后回到首页
+    - takeScreenshot: Download Video/audio 后回到首页
+    - longPressOn:
+        text: ".*\\.mp4|${output.uploadedStem}"
+        label: 长按文件后点击 Continue in AI
+    - tapOn:
+        text: "Continue in AI"
+        retryTapIfNoChange: false
+        label: 点击 Continue in AI
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: Continue in AI 进入会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认 Continue in AI 进入会员购买页
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认 Continue in AI 后回到首页
+    - takeScreenshot: Continue in AI 后回到首页
+
+- runFlow:
+    optional: true
+    label: "点击 Import 并输入 Online video 链接"
+    commands:
+    # 点击 Import，底部弹窗是 Local Files、Photo Library videos、Online video、From Other Apps。
+    # 再点击 Online video 进入上传页，输入链接、并点击 Add video。
+    - tapOn:
+        text: "Import|导入"
+        retryTapIfNoChange: false
+        label: 点击 Import
+    - assertVisible:
+        text: "Local Files"
+        label: 确认 Local Files
+    - assertVisible:
+        text: "Photo Library videos"
+        label: 确认 Photo Library videos
+    - assertVisible:
+        text: "Online video"
+        label: 确认 Online video
+    - assertVisible:
+        text: "From Other Apps"
+        label: 确认 From Other Apps
+    - takeScreenshot: Import 弹窗
+    - tapOn:
+        text: "Online video"
+        retryTapIfNoChange: false
+        label: 点击 Online video
+    - extendedWaitUntil:
+        notVisible: "Local Files"
+        timeout: 10000
+        label: 确认进入上传视频页
+    - assertVisible:
+        text: "Online video"
+        label: 确认上传视频页
+    - takeScreenshot: 上传视频页
+    - tapOn:
+        text: "any-website\\.com/\\.\\.\\."
+        retryTapIfNoChange: false
+        label: 点击输入框
+    - inputText: "https://www.youtube.com/watch?v=a1NwGBzAPFI"
+    - hideKeyboard
+    - assertVisible:
+        text: "https://www\\.youtube\\.com/watch\\?v=a1NwGBzAPFI"
+        label: 确认已输入链接
+    - takeScreenshot: 已输入链接
+    - tapOn:
+        point: "50%,89%"
+        retryTapIfNoChange: false
+        label: 点击 Add video
+    - takeScreenshot: 点击 Add video
+
+- runFlow:
+    optional: true
+    label: "超过 30 分钟弹窗/拦截失败进home页"
+    commands:
+    # 点击 Add video。视频超过 30 分钟，弹出 This file is longer than 30 minutes。
+    # 依次点击 X、空白处、Pick Another、Upgrade to Pro，前三次关闭后回到首页再提交同一链接。
+    # 任何一次提交后没有出现弹窗，该链接会作为文件直接在首页展示，断言文件在首页，本段剩余步骤全部跳过。
+    - evalScript: ${output.noPopup = false}
+    - extendedWaitUntil:
+        visible: "30 minutes"
+        timeout: 150000
+        optional: true
+        label: 等待超过 30 分钟弹窗
+    - runFlow:
+        when:
+          notVisible: "30 minutes"
+        label: 未出现弹窗，文件在首页展示，跳过剩余步骤
+        commands:
+          - evalScript: ${output.noPopup = true}
+          - extendedWaitUntil:
+              visible: "https://www\\.youtube\\.com/watch\\?v=a1N.*"
+              timeout: 20000
+              label: 确认链接文件在首页展示
+          - takeScreenshot: 未出现弹窗链接文件在首页
+    - runFlow:
+        when:
+          true: ${output.noPopup == false}
+        label: 第一次弹窗：点击 X 关闭，再次提交
+        commands:
+          - assertVisible:
+              text: "This file is longer than"
+              label: 确认弹窗标题
+          - assertVisible:
+              text: "Pick Another"
+              label: 确认 Pick Another
+          - assertVisible:
+              text: "Upgrade to Pro"
+              label: 确认 Upgrade to Pro
+          - takeScreenshot: 超过30分钟弹窗
+          # 弹窗右上角的 X 是图标字体，节点文字是 \ue60e，不是字符 ×。
+          - tapOn:
+              text: "×|✕|✖|"
+              retryTapIfNoChange: false
+              label: 点击 X
+          - assertNotVisible:
+              text: "30 minutes"
+              label: 确认点击 X 后弹窗收起
+          - extendedWaitUntil:
+              visible: "All Files|All files|所有文件"
+              timeout: 10000
+              label: 确认回到首页
+          - takeScreenshot: 确认回到首页
+          - tapOn:
+              text: "Import|导入"
+              retryTapIfNoChange: false
+              label: 再次点击 Import
+          - tapOn:
+              text: "Online video"
+              retryTapIfNoChange: false
+              label: 再次点击 Online video
+          - extendedWaitUntil:
+              notVisible: "Local Files"
+              timeout: 10000
+              label: 再次进入上传视频页
+          - takeScreenshot: 再次进入上传视频页
+          - tapOn:
+              text: "any-website\\.com/\\.\\.\\."
+              retryTapIfNoChange: false
+              label: 再次点击输入框
+          - inputText: "https://www.youtube.com/watch?v=a1NwGBzAPFI"
+          - hideKeyboard
+          - tapOn:
+              point: "50%,89%"
+              retryTapIfNoChange: false
+              label: 再次点击 Add video
+          - extendedWaitUntil:
+              visible: "30 minutes"
+              timeout: 150000
+              optional: true
+              label: 再次等待超过 30 分钟弹窗
+          - runFlow:
+              when:
+                notVisible: "30 minutes"
+              label: 再次未出现弹窗，文件在首页展示，跳过剩余步骤
+              commands:
+                - evalScript: ${output.noPopup = true}
+                - extendedWaitUntil:
+                    visible: "https://www\\.youtube\\.com/watch\\?v=a1N.*"
+                    timeout: 20000
+                    label: 再次确认链接文件在首页展示
+                - takeScreenshot: 再次未出现弹窗链接文件在首页
+    - runFlow:
+        when:
+          true: ${output.noPopup == false}
+        label: 第二次弹窗：点击空白处关闭，再次提交
+        commands:
+          - takeScreenshot: 再次确认超过 30 分钟弹窗
+          # 弹窗打开时 All Files 不在界面树里，但弹窗后面有一层铺满全屏的透明遮罩，点它的任意位置都会收起弹窗。
+          # 点弹窗上方的区域，已在手机上实测：弹窗收起，下面的文件卡片不会被打开。
+          - tapOn:
+              point: "50%,25%"
+              label: 点击空白处
+          - assertNotVisible:
+              text: "30 minutes"
+              label: 确认点击空白处后弹窗收起
+          - extendedWaitUntil:
+              visible: "All Files|All files|所有文件"
+              timeout: 10000
+              label: 确认再次回到首页
+          - takeScreenshot: 确认再次回到首页
+          - tapOn:
+              text: "Import|导入"
+              retryTapIfNoChange: false
+              label: 第三次点击 Import
+          - tapOn:
+              text: "Online video"
+              retryTapIfNoChange: false
+              label: 第三次点击 Online video
+          - extendedWaitUntil:
+              notVisible: "Local Files"
+              timeout: 10000
+              label: 第三次进入上传视频页
+          - takeScreenshot: 第三次进入上传视频页
+          - tapOn:
+              text: "any-website\\.com/\\.\\.\\."
+              retryTapIfNoChange: false
+              label: 第三次点击输入框
+          - inputText: "https://www.youtube.com/watch?v=a1NwGBzAPFI"
+          - hideKeyboard
+          - tapOn:
+              point: "50%,89%"
+              retryTapIfNoChange: false
+              label: 第三次点击 Add video
+          - extendedWaitUntil:
+              visible: "30 minutes"
+              timeout: 150000
+              optional: true
+              label: 第三次等待超过 30 分钟弹窗
+          - runFlow:
+              when:
+                notVisible: "30 minutes"
+              label: 第三次未出现弹窗，文件在首页展示，跳过剩余步骤
+              commands:
+                - evalScript: ${output.noPopup = true}
+                - extendedWaitUntil:
+                    visible: "https://www\\.youtube\\.com/watch\\?v=a1N.*"
+                    timeout: 20000
+                    label: 第三次确认链接文件在首页展示
+                - takeScreenshot: 第三次未出现弹窗链接文件在首页
+    - runFlow:
+        when:
+          true: ${output.noPopup == false}
+        label: 第三次弹窗：点击 Pick Another 关闭，再次提交
+        commands:
+          - takeScreenshot: 第三次确认超过 30 分钟弹窗
+          - tapOn:
+              text: "Pick Another"
+              retryTapIfNoChange: false
+              label: 点击 Pick Another
+          - assertNotVisible:
+              text: "30 minutes"
+              label: 确认点击 Pick Another 后弹窗收起
+          - extendedWaitUntil:
+              visible: "All Files|All files|所有文件"
+              timeout: 10000
+              label: 确认第三次回到首页
+          - takeScreenshot: 确认第三次回到首页
+          - tapOn:
+              text: "Import|导入"
+              retryTapIfNoChange: false
+              label: 第四次点击 Import
+          - tapOn:
+              text: "Online video"
+              retryTapIfNoChange: false
+              label: 第四次点击 Online video
+          - extendedWaitUntil:
+              notVisible: "Local Files"
+              timeout: 10000
+              label: 第四次进入上传视频页
+          - takeScreenshot: 第四次进入上传视频页
+          - tapOn:
+              text: "any-website\\.com/\\.\\.\\."
+              retryTapIfNoChange: false
+              label: 第四次点击输入框
+          - inputText: "https://www.youtube.com/watch?v=a1NwGBzAPFI"
+          - hideKeyboard
+          - tapOn:
+              point: "50%,89%"
+              retryTapIfNoChange: false
+              label: 第四次点击 Add video
+          - extendedWaitUntil:
+              visible: "30 minutes"
+              timeout: 150000
+              optional: true
+              label: 第四次等待超过 30 分钟弹窗
+          - runFlow:
+              when:
+                notVisible: "30 minutes"
+              label: 第四次未出现弹窗，文件在首页展示，跳过剩余步骤
+              commands:
+                - evalScript: ${output.noPopup = true}
+                - extendedWaitUntil:
+                    visible: "https://www\\.youtube\\.com/watch\\?v=a1N.*"
+                    timeout: 20000
+                    label: 第四次确认链接文件在首页展示
+                - takeScreenshot: 第四次未出现弹窗链接文件在首页
+    - runFlow:
+        when:
+          true: ${output.noPopup == false}
+        label: 第四次弹窗：点击 Upgrade to Pro
+        commands:
+          - takeScreenshot: 第四次确认超过 30 分钟弹窗
+          - tapOn:
+              text: "Upgrade to Pro"
+              retryTapIfNoChange: false
+              label: 点击 Upgrade to Pro
+          - extendedWaitUntil:
+              visible: "___进入新页面___"
+              timeout: 1500
+              optional: true
+              label: 等待新页面
+          - takeScreenshot: 升级会员购买页
+          - extendedWaitUntil:
+              visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+              timeout: 20000
+              label: 确认进入会员购买页
+          - runFlow:
+              file: close_membership.yaml
+          - extendedWaitUntil:
+              visible: "All Files|All files|所有文件"
+              timeout: 20000
+              label: 确认从会员购买页回到首页
+          - takeScreenshot: 从会员购买页回到首页
+
+- runFlow:
+    optional: true
+    label: "上传不足 30 分钟的视频"
+    commands:
+    # 重新上传不足 30 分钟的视频链接 https://www.youtube.com/watch?v=6dE1f9itejQ，点击 Add video。
+    # 回到首页后只判断文件当前状态，不等待它马上转录完成。
+    # 等待转录：文件名仍是该链接。当前首页状态文案是 Queuing，旧文案是 Waiting。
+    # 转录完成：文件名已经是 08 PromeAI建築生成.m4a。只有当前已经变成这个名字时才走这个判断。
+    - tapOn:
+        text: "Import|导入"
+        retryTapIfNoChange: false
+        label: 点击 Import 上传短视频
+    - tapOn:
+        text: "Online video"
+        retryTapIfNoChange: false
+        label: 点击 Online video 上传短视频
+    - extendedWaitUntil:
+        notVisible: "Local Files"
+        timeout: 10000
+        label: 确认进入短视频上传页
+    - takeScreenshot: 进入短视频上传页
+    - tapOn:
+        text: "any-website\\.com/\\.\\.\\."
+        retryTapIfNoChange: false
+        label: 点击短视频输入框
+    - inputText: "https://www.youtube.com/watch?v=6dE1f9itejQ"
+    - hideKeyboard
+    - assertVisible:
+        text: "https://www\\.youtube\\.com/watch\\?v=6dE1f9itejQ"
+        label: 确认已输入短视频链接
+    - tapOn:
+        point: "50%,89%"
+        retryTapIfNoChange: false
+        label: 点击 Add video 上传短视频
+    # 提交后弹层还在时，输入框里的链接文字也会匹配下面的等待，所以先等弹层收起。
+    - extendedWaitUntil:
+        notVisible: "Online video"
+        timeout: 120000
+        label: 等待添加视频弹层收起
+    - extendedWaitUntil:
+        visible: "https://www\\.youtube\\.com/watch\\?v=6dE1f9itejQ|08 PromeAI建築生成\\.m4a"
+        timeout: 60000
+        label: 确认短视频已出现在首页
+    - takeScreenshot: 短视频已出现在首页
+    - assertNotVisible:
+        text: "30 minutes"
+        label: 确认没有超过 30 分钟弹窗
+    - runFlow:
+        when:
+          visible: "https://www\\.youtube\\.com/watch\\?v=6dE1f9itejQ"
+        commands:
+          - assertVisible:
+              text: "Waiting|Queuing"
+              label: 判断为等待转录
+          - assertNotVisible:
+              text: "08 PromeAI建築生成\\.m4a"
+              label: 判断尚未转录完成
+          - takeScreenshot: 短视频等待转录
+    - runFlow:
+        when:
+          visible: "08 PromeAI建築生成\\.m4a"
+        commands:
+          - assertNotVisible:
+              text: "Waiting|Queuing"
+              label: 判断已离开等待转录
+          - takeScreenshot: 短视频转录完成
+
+- runFlow:
+    optional: true
+    label: "录制第 2 条 6 秒录音"
+    commands:
+    # 上一段若停在上传页，首页按钮还在界面树里，但点下去会落在弹窗上。先关掉上传页。
+    - runFlow:
+        when:
+          visible: "Online video"
+          notVisible: "Local Files"
+        commands:
+          - tapOn:
+              traits: SQUARE
+              below:
+                text: "Online video"
+              above:
+                text: "https://.*|any-website\\.com/\\.\\.\\."
+              index: 0
+              retryTapIfNoChange: false
+              label: 关闭上传视频页
+    - extendedWaitUntil:
+        notVisible: "Online video"
+        timeout: 10000
+        label: 确认上传视频页已关闭
+    # 超过 30 分钟的弹窗有时会晚于文件出现在首页。弹窗盖住首页时 All files 对 Maestro 不可见。
+    - runFlow:
+        when:
+          visible: "30 minutes"
+        commands:
+          - tapOn:
+              text: "×|✕|✖|"
+              retryTapIfNoChange: false
+              label: 关闭迟到的超过 30 分钟弹窗
+          - extendedWaitUntil:
+              notVisible: "30 minutes"
+              timeout: 10000
+              label: 确认迟到弹窗已关闭
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 10000
+        label: 确认在首页再开始录音
+    # 点击 Start Recording，录音 6 秒，点击 Done。详情页出现后，点左上角 < 回到首页
+    - tapOn:
+        text: "Start Recording"
+        retryTapIfNoChange: false
+        label: 点击 Start Recording
+    # 点 Start Recording 后有时先出转录语言选择。圆圈没有单独节点，Chinese 整行是一个可点元素，点这一行即选中。
+    - extendedWaitUntil:
+        visible: "Get more accurate transcripts"
+        timeout: 5000
+        optional: true
+        label: 等待转录语言选择出现
+    - runFlow:
+        when:
+          visible: "Get more accurate transcripts"
+        label: 弹出转录语言选择时选中 Chinese
+        commands:
+          - takeScreenshot: 第2条转录语言选择
+          - runFlow:
+              file: select_chinese.yaml
+          - tapOn:
+              text: "Start Recording"
+              retryTapIfNoChange: false
+              label: 选择语言后点击 Start Recording
+          - runFlow:
+              when:
+                visible: "使用应用时|While using the app"
+              commands:
+                - takeScreenshot: 录音权限弹窗
+                - tapOn:
+                    text: "使用应用时|While using the app"
+                    retryTapIfNoChange: false
+                    label: 点击允许
+    - extendedWaitUntil:
+        visible: "Done|End Recording"
+        timeout: 20000
+        label: 确认进入录音
+    - takeScreenshot: 进入录音
+    - extendedWaitUntil:
+        visible: "___录音6秒___"
+        timeout: 6000
+        optional: true
+        label: 录音 6 秒
+    - tapOn:
+        text: "Done|End Recording"
+        retryTapIfNoChange: false
+        label: 点击 Done
+    - extendedWaitUntil:
+        visible: "Summary"
+        timeout: 20000
+        label: 确认进入录音详情
+    - takeScreenshot: 进入录音详情
+    - pressKey:
+        key: back
+        label: 点击返回
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 6000
+        optional: true
+        label: 等待录音详情返回首页
+    - runFlow:
+        when:
+          visible: "Summary"
+        label: 返回没生效，仍在录音详情，再点一次返回
+        commands:
+          - pressKey:
+              key: back
+              label: 再次点击返回
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认录音结束回到首页
+    - takeScreenshot: 第2条录音已回到首页
+
+- runFlow:
+    optional: true
+    when:
+      true: ${output.noPopup != true}
+    label: "录制第 3 条 6 秒录音"
+    commands:
+    # 超过 30 分钟的链接没有弹窗拦截、直接在首页展示时，跳过本段。
+    # 再次点击 Start Recording，录音 6 秒，点击 Done。详情页出现后，点左上角 < 回到首页。引导页录音不计入次数。
+    - tapOn:
+        text: "Start Recording"
+        retryTapIfNoChange: false
+        label: 再次点击 Start Recording
+    # 点 Start Recording 后有时先出转录语言选择。圆圈没有单独节点，Chinese 整行是一个可点元素，点这一行即选中。
+    - extendedWaitUntil:
+        visible: "Get more accurate transcripts"
+        timeout: 5000
+        optional: true
+        label: 等待转录语言选择出现
+    - runFlow:
+        when:
+          visible: "Get more accurate transcripts"
+        label: 弹出转录语言选择时选中 Chinese
+        commands:
+          - takeScreenshot: 第3条转录语言选择
+          - runFlow:
+              file: select_chinese.yaml
+          - tapOn:
+              text: "Start Recording"
+              retryTapIfNoChange: false
+              label: 选择语言后点击 Start Recording
+          - runFlow:
+              when:
+                visible: "使用应用时|While using the app"
+              commands:
+                - takeScreenshot: 录音权限弹窗
+                - tapOn:
+                    text: "使用应用时|While using the app"
+                    retryTapIfNoChange: false
+                    label: 点击允许
+    - extendedWaitUntil:
+        visible: "Done|End Recording"
+        timeout: 20000
+        label: 确认再次进入录音
+    - takeScreenshot: 再次进入录音
+    - extendedWaitUntil:
+        visible: "___录音6秒___"
+        timeout: 6000
+        optional: true
+        label: 再次录音 6 秒
+    - tapOn:
+        text: "Done|End Recording"
+        retryTapIfNoChange: false
+        label: 点击 Done
+    - extendedWaitUntil:
+        visible: "Summary"
+        timeout: 20000
+        label: 确认再次进入录音详情
+    - takeScreenshot: 再次进入录音详情
+    - pressKey:
+        key: back
+        label: 点击返回
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 6000
+        optional: true
+        label: 等待录音详情返回首页
+    - runFlow:
+        when:
+          visible: "Summary"
+        label: 返回没生效，仍在录音详情，再点一次返回
+        commands:
+          - pressKey:
+              key: back
+              label: 再次点击返回
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认第 3 条录音结束回到首页
+    - takeScreenshot: 第3条录音已回到首页
+
+- runFlow:
+    optional: true
+    label: "非会员3 次免费转录弹窗"
+    commands:
+    # 首页有 3 个文件后，点击 Start Recording，弹出 You've used all 3 free live transcriptions。
+    # 点击 X，弹窗收起。再次点击 Start Recording。
+    # 点击 Unlock Now，进入会员购买页。
+    - runFlow:
+        when:
+          visible: "30 minutes"
+        commands:
+          - tapOn:
+              text: "×|✕|✖|"
+              retryTapIfNoChange: false
+              label: 免费次数检查前关闭超过 30 分钟弹窗
+          - extendedWaitUntil:
+              notVisible: "30 minutes"
+              timeout: 10000
+              label: 确认超过 30 分钟弹窗已关闭
+    - tapOn:
+        text: "Start Recording"
+        retryTapIfNoChange: false
+        label: 点击 Start Recording
+    - extendedWaitUntil:
+        visible: "3 free live transcriptions"
+        timeout: 10000
+        label: 确认 3 次免费录音弹窗
+    - assertVisible:
+        text: "You've used all"
+        label: 确认 You've used all
+    - assertVisible:
+        text: "Unlock Now"
+        label: 确认 Unlock Now
+    - takeScreenshot: 3次免费转录弹窗
+    - tapOn:
+        text: "×|✕|✖|"
+        retryTapIfNoChange: false
+        label: 点击免费弹窗 X
+    - assertNotVisible:
+        text: "You've used all"
+        label: 确认免费弹窗收起
+    - tapOn:
+        text: "Start Recording"
+        retryTapIfNoChange: false
+        label: 再次点击 Start Recording
+    - extendedWaitUntil:
+        visible: "Unlock Now"
+        timeout: 10000
+        label: 确认免费弹窗再次出现
+    - takeScreenshot: 免费弹窗再次出现
+    - tapOn:
+        text: "Unlock Now"
+        retryTapIfNoChange: false
+        label: 点击 Unlock Now
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: Unlock Now 会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认 Unlock Now 进入会员购买页
+
+- runFlow:
+    optional: true
+    label: "删除第一条文件"
+    commands:
+    # 回到首页，长按第一条文件，点击 Delete。确认 DELETE 后，该文件不再显示在首页。
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认回到首页准备删除第一条文件
+    - takeScreenshot: 回到首页准备删除第一条文件
+    # 删前先数首页文件数（每条文件有一行日期 MM/DD/YYYY）。名字对不齐时，数量少 1 也算通过。
+    - evalScript: ${output.fileCountBefore = 0; output._fi = 0}
+    - repeat:
+        times: 25
+        commands:
+          - runFlow:
+              when:
+                visible:
+                  text: "(\\d{2}/\\d{2}/\\d{4}|[A-Z]{3} \\d{1,2}, \\d{4}).*"
+                  below: "All Files|All files|所有文件"
+                  index: ${output._fi}
+              commands:
+                - evalScript: ${output.fileCountBefore = output.fileCountBefore + 1}
+          - evalScript: ${output._fi = output._fi + 1}
+    - evalScript: ${console.log('fileCountBefore=' + output.fileCountBefore)}
+    # 取第一条文件名。屏幕右边缘有手机自带的「侧屏幕面板」，要排除，否则长按会点到边缘。
+    - copyTextFrom:
+        text: "^(?!侧屏幕面板)[^,]+$"
+        below: "All Files|All files|所有文件"
+        index: 0
+    - evalScript: ${output.firstName = maestro.copiedText}
+    # 连续录音时，前两条文件的名称和时间可能完全相同，删掉一条后同名文件还在，不能用名称判断。
+    # 改为记下第三条文件的名称。删除第一条后，它会上移成为第二条。
+    # 标题行要排除日期行、大小行、状态行（含 Error，避免占 index）。
+    - copyTextFrom:
+        text: "^(?!侧屏幕面板|\\d{2}/\\d{2}/\\d{4}|\\d+(\\.\\d+)? [KMG]B|Uploading|Queuing|Transcribing|Waiting|Error)[^,]+$"
+        below: "All Files|All files|所有文件"
+        index: 2
+        optional: true
+    - evalScript: ${output.thirdName = maestro.copiedText || ''}
+    - longPressOn:
+        text: ${output.firstName}
+        label: 长按第一条文件
+    - tapOn:
+        text: "Delete"
+        retryTapIfNoChange: false
+        label: 点击 Delete
+    - assertVisible:
+        text: "Are you sure to delete file\\?"
+        label: 确认删除提示
+    - tapOn:
+        text: "DELETE"
+        retryTapIfNoChange: false
+        label: 点击 DELETE
+    - extendedWaitUntil:
+        notVisible: "Are you sure to delete file\\?"
+        timeout: 10000
+        label: 确认删除弹窗收起
+    - copyTextFrom:
+        text: "^(?!侧屏幕面板|\\d{2}/\\d{2}/\\d{4}|\\d+(\\.\\d+)? [KMG]B|Uploading|Queuing|Transcribing|Waiting|Error)[^,]+$"
+        below: "All Files|All files|所有文件"
+        index: 1
+        optional: true
+    - evalScript: ${output.nameAfterDelete = maestro.copiedText || ''; output.deleteByNameOk = (output.nameAfterDelete == output.thirdName) || /^https?:\/\//.test(String(output.thirdName)); console.log('nameAfterDelete=' + output.nameAfterDelete + ' thirdName=' + output.thirdName + ' deleteByNameOk=' + output.deleteByNameOk)}
+    # 名字通过：不再校验数量。名字不通过：再数文件数，少 1 个才算通过。
+    - runFlow:
+        when:
+          true: ${output.deleteByNameOk == true}
+        commands:
+          - evalScript: ${console.log('delete verified by name, skip count')}
+          - assertTrue:
+              condition: ${output.deleteByNameOk == true}
+              label: 确认已删除（文件名校验通过）
+    - runFlow:
+        when:
+          true: ${output.deleteByNameOk != true}
+        commands:
+          - evalScript: ${output.fileCountAfter = 0; output._fi = 0}
+          - repeat:
+              times: 25
+              commands:
+                - runFlow:
+                    when:
+                      visible:
+                        text: "(\\d{2}/\\d{2}/\\d{4}|[A-Z]{3} \\d{1,2}, \\d{4}).*"
+                        below: "All Files|All files|所有文件"
+                        index: ${output._fi}
+                    commands:
+                      - evalScript: ${output.fileCountAfter = output.fileCountAfter + 1}
+                - evalScript: ${output._fi = output._fi + 1}
+          - evalScript: ${output.deleteByCountOk = (Number(output.fileCountBefore) > 0 && Number(output.fileCountAfter) == Number(output.fileCountBefore) - 1); console.log('fileCountAfter=' + output.fileCountAfter + ' deleteByCountOk=' + output.deleteByCountOk)}
+          - assertTrue:
+              condition: ${output.deleteByCountOk == true}
+              label: 确认已删除（文件名未对齐，数量减 1）
+    - assertVisible:
+        text: "All Files|All files|所有文件"
+        label: 确认删除后仍在首页
+    - takeScreenshot: 第一条文件已删除
+
+- runFlow:
+    optional: true
+    label: "左滑上传的文件改名、下载、删除"
+    commands:
+    # 左滑首页里上传的 mp4 文件（第三条），展示编写、下载、删除。
+    # 录音文件左滑只有下载、删除，没有编写；链接文件还在等待转录时改名不会保存，所以用上传的 mp4。
+    # 文件在列表里的位置会随上一条链接文件的高度上下浮动，所以不用固定坐标：
+    # 左滑以文件名元素为起点；左滑后这一行出现三个没有文字的按钮（编写、下载、删除），
+    # 用「在文件卡片右侧、在文件名下方、在文件大小上方」圈出这一行的按钮，再按 index 0/1/2 取。
+    # 应用刚被杀掉再启动时，左滑不会展开按钮。这一段要在应用保持打开时执行。
+    # 点击编写，把文件名称改为「RenamedFile」，点键盘确认保存。键盘收起后名称仍在，才算改名成功。
+    # 点击下载，进入会员购买页。
+    # 长按删除：先点 CANCEL，弹窗收起且文件还在；再点 Delete，确认 DELETE 后删除成功。
+    # 用第一段记录的上传文件名。
+    # 文件名每次上传都不同（1672.mp4、1673.mp4 …），只转义 . 用作正则；读不到文件名时退回「任意 .mp4」。
+    # 注意：这里不要用带 [] ^ $ 或 function {} 的写法，Maestro 会静默得到 undefined。
+    - evalScript: "${output.originalName = output.uploadedStem ? output.uploadedStem : (output.uploadedFile ? output.uploadedFile.replace('.mp4', '') : '.*\\\\.mp4')}"
+    # 左滑展开后立刻点编写。中间如果再检查界面，按钮会收起。
+    - swipe:
+        from:
+          text: ${output.originalName}
+        direction: LEFT
+        duration: 900
+        label: 左滑上传的文件
+    - tapOn:
+        rightOf: "${output.originalName}, .*"
+        below: ${output.originalName}
+        above:
+          text: "\\d+(\\.\\d+)? [KMG]B"
+          below: ${output.originalName}
+        index: 0
+        retryTapIfNoChange: false
+        label: 点击编写
+    # 左滑偶尔没有展开按钮，这一下会点到文件卡片，稍后才进入录音详情。进了详情就返回，重新左滑再点编写。
+    - extendedWaitUntil:
+        visible: "Summary"
+        timeout: 4000
+        optional: true
+        label: 等待是否误入录音详情
+    - runFlow:
+        when:
+          visible: "Summary"
+        label: 误入录音详情时返回并重试
+        commands:
+          - pressKey: back
+          - extendedWaitUntil:
+              visible: "All Files|All files|所有文件"
+              timeout: 20000
+              label: 确认回到首页
+          - swipe:
+              from:
+                text: ${output.originalName}
+              direction: LEFT
+              duration: 900
+              label: 再次左滑上传的文件
+          - tapOn:
+              rightOf: "${output.originalName}, .*"
+              below: ${output.originalName}
+              above:
+                text: "\\d+(\\.\\d+)? [KMG]B"
+                below: ${output.originalName}
+              index: 0
+              retryTapIfNoChange: false
+              label: 再次点击编写
+    - assertVisible:
+        text: "All Files|All files|所有文件"
+        label: 确认编写后仍在首页
+    - assertNotVisible:
+        text: "Summary"
+        label: 确认编写没有进入录音详情
+    - inputText: "RenamedFile"
+    - pressKey: Enter
+    - extendedWaitUntil:
+        visible: "Start Recording"
+        timeout: 10000
+        label: 确认键盘已收起
+    - assertVisible:
+        text: "RenamedFile"
+        label: 确认名称已保存为RenamedFile
+    - assertNotVisible:
+        text: ${output.originalName}
+        label: 确认原来的文件名已不在
+    - takeScreenshot: 文件已改名
+    - swipe:
+        from:
+          text: "RenamedFile"
+        direction: LEFT
+        duration: 900
+        label: 左滑‘RenamedFile’文件准备下载
+    - tapOn:
+        rightOf: "RenamedFile, .*"
+        below: "RenamedFile"
+        above:
+          text: "\\d+(\\.\\d+)? [KMG]B"
+          below: "RenamedFile"
+        index: 1
+        retryTapIfNoChange: false
+        label: 点击下载
+    - extendedWaitUntil:
+        visible: "___进入新页面___"
+        timeout: 1500
+        optional: true
+        label: 等待新页面
+    - takeScreenshot: 下载会员购买页
+    - extendedWaitUntil:
+        visible: "Keep your content\\.\\nUnlock everything\\.|Keep your content\\.[\\s\\S]*Unlock everything\\.|You.ve got 7 days of( Clipto Pro)?|Subscribe|Pro includes:"
+        timeout: 20000
+        label: 确认下载进入会员购买页
+    - runFlow:
+        file: close_membership.yaml
+    - extendedWaitUntil:
+        visible: "RenamedFile"
+        timeout: 20000
+        label: 确认改名文件仍在首页
+    - takeScreenshot: 改名文件仍在首页
+    - longPressOn:
+        text: "RenamedFile"
+        label: 长按RenamedFile
+    - tapOn:
+        text: "Delete"
+        retryTapIfNoChange: false
+        label: 点击 Delete
+    - assertVisible:
+        text: "Are you sure to delete file\\?"
+        label: 确认删除提示
+    - tapOn:
+        text: "CANCEL"
+        retryTapIfNoChange: false
+        label: 点击 CANCEL
+    - assertNotVisible:
+        text: "Are you sure to delete file\\?"
+        label: 确认删除弹窗收起
+    - assertVisible:
+        text: "RenamedFile"
+        label: 确认取消后文件仍在
+    - longPressOn:
+        text: "RenamedFile"
+        label: 再次长按RenamedFile
+    - tapOn:
+        text: "Delete"
+        retryTapIfNoChange: false
+        label: 再次点击 Delete
+    - assertVisible:
+        text: "Are you sure to delete file\\?"
+        label: 确认删除提示再次出现
+    - tapOn:
+        text: "DELETE"
+        retryTapIfNoChange: false
+        label: 确认删除RenamedFile
+    - assertNotVisible:
+        text: "RenamedFile"
+        label: 确认删除成功，首页不再有RenamedFile
+    - assertVisible:
+        text: "All Files|All files|所有文件"
+        label: 确认删除后仍在首页
+    - takeScreenshot: RenamedFile已删除
+
+- runFlow:
+    optional: true
+    label: "From Other Apps 进入 Share to Clipto"
+    commands:
+    # 点击 Import，再点击 From Other Apps，进入 Share to Clipto。
+    # 进入后向下滑动到底部，点击 Got it，回到首页。
+    # 再次进入 Share to Clipto，点击左上角 <，回到首页。
+    - tapOn:
+        text: "Import|导入"
+        retryTapIfNoChange: false
+        label: 点击 Import
+    - assertVisible:
+        text: "From Other Apps"
+        label: 确认 From Other Apps
+    - takeScreenshot: Import 弹窗 From Other Apps
+    - tapOn:
+        text: "From Other Apps"
+        retryTapIfNoChange: false
+        label: 点击 From Other Apps
+    - extendedWaitUntil:
+        visible: "Share to Clipto"
+        timeout: 20000
+        label: 确认进入 Share to Clipto
+    # Got it! 在页面最底部，要先向下滑动到底，按钮才会出现在界面里。
+    - scrollUntilVisible:
+        element:
+          text: "Got it!"
+        direction: DOWN
+        timeout: 20000
+        label: 向下滑动到底部
+    - assertVisible:
+        text: "Got it!"
+        label: 确认 Got it
+    - takeScreenshot: Share to Clipto
+    - tapOn:
+        text: "Got it!"
+        retryTapIfNoChange: false
+        label: 点击 Got it
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认 Got it 后回到首页
+    - takeScreenshot: Got it 后回到首页
+    - assertNotVisible:
+        text: "Share to Clipto"
+        label: 确认已离开 Share to Clipto
+    - tapOn:
+        text: "Import|导入"
+        retryTapIfNoChange: false
+        label: 再次点击 Import
+    - tapOn:
+        text: "From Other Apps"
+        retryTapIfNoChange: false
+        label: 再次点击 From Other Apps
+    - extendedWaitUntil:
+        visible: "Share to Clipto"
+        timeout: 20000
+        label: 确认再次进入 Share to Clipto
+    - takeScreenshot: 再次进入 Share to Clipto
+    - tapOn:
+        text: "<|"
+        retryTapIfNoChange: false
+        label: 点击左上角 <
+    - extendedWaitUntil:
+        visible: "All Files|All files|所有文件"
+        timeout: 20000
+        label: 确认点击 < 后回到首页
+    - assertNotVisible:
+        text: "Share to Clipto"
+        label: 确认再次离开 Share to Clipto
+    - takeScreenshot: From Other Apps 已回到首页

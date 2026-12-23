@@ -1,0 +1,4 @@
+# 由 init-testcase 写入；请勿手改业务内容。升级请：./init-testcase.sh <项目> <目标> --sync
+testcase-creator=1.11.0
+testcase-export=1.9.0
+synced_at=2026-12-21T16:58:32

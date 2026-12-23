@@ -1,0 +1,38 @@
+appId: com.clipto.app
+jsEngine: graaljs
+---
+# 等待下载结果：
+# - Download complete：应用内完成弹窗（含 Saved to）
+# - Download Failed：失败弹窗
+# - 打开方式 / Open with：系统打开器（下载已成功，但无应用内完成弹窗）
+# 原音频 Video/audio Preparing 可能超过 2 分钟，统一等到 5 分钟；小文件一般几秒内就会命中。
+- evalScript: ${output.downloadViaChooser = false}
+- extendedWaitUntil:
+    visible: "Download complete|Download Failed|打开方式|Open with|仅一次|Just once"
+    timeout: 300000
+    label: 等待 Download complete / Failed / 打开方式
+- runFlow:
+    when:
+      visible: "Download Failed"
+    commands:
+      - copyTextFrom:
+          text: ".*EACCES.*|.*ENOENT.*|.*Permission.*|.*failed.*|Download Failed"
+          optional: true
+      - runScript:
+          file: assert_download_not_failed.js
+          label: 抛出 Download Failed 详情
+- runFlow:
+    when:
+      visible: "打开方式|Open with|仅一次|Just once"
+    commands:
+      - evalScript: ${output.downloadViaChooser = true; console.log('downloadViaChooser=true')}
+      - pressKey: back
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - runFlow:
+          when:
+            visible: "打开方式|Open with|仅一次|Just once"
+          commands:
+            - pressKey: back
+            - waitForAnimationToEnd:
+                timeout: 1000

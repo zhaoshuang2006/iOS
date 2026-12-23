@@ -1,0 +1,16 @@
+appId: com.clipto.app
+jsEngine: graaljs
+---
+# 若 INDEX 处存在 .{10,} 文案则复制并交给去重计数（避免 optional 空等超时）
+- runFlow:
+    when:
+      visible:
+        text: ".{10,}"
+        index: ${INDEX}
+    commands:
+      - setClipboard: ""
+      - copyTextFrom:
+          text: ".{10,}"
+          index: ${INDEX}
+      - runScript:
+          file: count_followup_todos.js

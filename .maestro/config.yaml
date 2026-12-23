@@ -1,0 +1,4 @@
+flows:
+  - "TC*.yaml"
+executionOrder:
+  continueOnFailure: true

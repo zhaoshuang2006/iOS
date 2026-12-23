@@ -1,0 +1,32 @@
+appId: com.clipto.app
+---
+# 先点关闭图标。正式会员页上它是图标字，不是字符 ×。
+# 当前会员页左上角是返回箭头，没有关闭图标时点返回；仍停在会员页再按系统返回。
+- runFlow:
+    when:
+      visible: "×|✕|✖|"
+    commands:
+      - tapOn:
+          text: "×|✕|✖|"
+          retryTapIfNoChange: false
+          label: 点击图标关闭
+- runFlow:
+    when:
+      visible: ".*Keep your content.*|You.ve got 7 days of.*|Start My Free 7 Days"
+      notVisible: "×|✕|✖|"
+    commands:
+      - tapOn:
+          text: "Back|Navigate up|返回"
+          optional: true
+          retryTapIfNoChange: false
+          label: 点击会员页返回
+      - runFlow:
+          when:
+            visible: ".*Keep your content.*|You.ve got 7 days of.*|Start My Free 7 Days"
+          commands:
+            - pressKey: back
+            - swipe:
+                start: "1%,50%"
+                end: "80%,50%"
+                duration: 500
+                label: 右滑返回
